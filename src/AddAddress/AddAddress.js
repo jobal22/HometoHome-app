@@ -1,16 +1,13 @@
-import React from  'react';
-import PropTypes from 'prop-types';
-import HometoHomeContext from '../Context/HometoHomeContext';
-import config from '../config';
-import './AddAddress.css';
-import Swal from 'sweetalert2';
+import React from "react";
+import PropTypes from "prop-types";
+import HometoHomeContext from "../Context/HometoHomeContext";
+import config from "../config";
+import "./AddAddress.css";
+import Swal from "sweetalert2";
 
-const Required = () => (
-  <span className='AddAddress__required'>*</span>
-)
+const Required = () => <span className="AddAddress__required">*</span>;
 
 export default class AddAddress extends React.Component {
-
   static propTypes = {
     match: PropTypes.shape({
       params: PropTypes.object,
@@ -20,107 +17,127 @@ export default class AddAddress extends React.Component {
     }).isRequired,
   };
 
-
   static contextType = HometoHomeContext;
 
   state = {
+    team: {
+      touched: false,
+      value: "",
+    },
     street: {
-        touched: false,
-        value: '',
+      touched: false,
+      value: "",
+    },
+    apt: {
+      touched: false,
+      value: "",
     },
     city: {
-        touched: false,
-        value: '',
+      touched: false,
+      value: "",
     },
     state: {
       touched: false,
-      value: '',
+      value: "",
     },
     zip: {
       touched: false,
-      value: '0',
+      value: "0",
     },
     name: {
       touched: false,
-      value: 'N/A',
+      value: "N/A",
     },
     email: {
       touched: false,
-      value: 'N/A',
+      value: "N/A",
     },
     gospelpresentation: {
       touched: false,
-      value: 'N/A',
+      value: "N/A",
     },
     newsalvations: {
       touched: false,
-      value: '0',
+      value: "0",
     },
     notes: {
       touched: false,
-      value: 'N/A',
-    }
-  }
+      value: "N/A",
+    },
+  };
 
+  handleAddressTeam = (e) => {
+    let { team } = this.state;
+    team.value = e.target.value;
+    this.setState({ team });
+  };
 
   handleAddressStreet = (e) => {
-    let {street} = this.state
-    street.value = e.target.value
-    this.setState({street})
-  }
+    let { street } = this.state;
+    street.value = e.target.value;
+    this.setState({ street });
+  };
+
+  handleAddressApt = (e) => {
+    let { apt } = this.state;
+    apt.value = e.target.value;
+    this.setState({ apt });
+  };
 
   handleAddressCity = (e) => {
-    let {city} = this.state
-    city.value = e.target.value
-    this.setState({city})
-  }
+    let { city } = this.state;
+    city.value = e.target.value;
+    this.setState({ city });
+  };
 
   handleAddressState = (e) => {
-    let {state} = this.state
-    state.value = e.target.value
-    this.setState({state})
-  }
+    let { state } = this.state;
+    state.value = e.target.value;
+    this.setState({ state });
+  };
 
   handleAddressZip = (e) => {
-    let {zip} = this.state
-    zip.value = e.target.value
-    this.setState({zip})
-  }
+    let { zip } = this.state;
+    zip.value = e.target.value;
+    this.setState({ zip });
+  };
 
   handleAddressName = (e) => {
-    let {name} = this.state
-    name.value = e.target.value
-    this.setState({name})
-  }
+    let { name } = this.state;
+    name.value = e.target.value;
+    this.setState({ name });
+  };
 
   handleAddressEmail = (e) => {
-    let {email} = this.state
-    email.value = e.target.value
-    this.setState({email})
-  }
+    let { email } = this.state;
+    email.value = e.target.value;
+    this.setState({ email });
+  };
 
   handleAddressGospelPresentation = (e) => {
-    let {gospelpresentation} = this.state
-    gospelpresentation.value = e.target.id
-    this.setState({gospelpresentation})
-  }
+    let { gospelpresentation } = this.state;
+    gospelpresentation.value = e.target.id;
+    this.setState({ gospelpresentation });
+  };
 
   handleAddressNewSalvations = (e) => {
-    let {newsalvations} = this.state
-    newsalvations.value = e.target.value
-    this.setState({newsalvations})
-  }
+    let { newsalvations } = this.state;
+    newsalvations.value = e.target.value;
+    this.setState({ newsalvations });
+  };
 
   handleAddressNotes = (e) => {
-    let {notes} = this.state
-    notes.value = e.target.value
-    this.setState({notes})
-  }
+    let { notes } = this.state;
+    notes.value = e.target.value;
+    this.setState({ notes });
+  };
 
   handleFormSubmit = (e) => {
-    e.preventDefault(e)
+    e.preventDefault(e);
     const newAddress = {
+      team: this.state.team.value,
       street: this.state.street.value,
+      apt: this.state.apt.value,
       city: this.state.city.value,
       state: this.state.state.value,
       zip: this.state.zip.value,
@@ -128,183 +145,191 @@ export default class AddAddress extends React.Component {
       email: this.state.email.value,
       gospelpresentation: this.state.gospelpresentation.value,
       newsalvations: this.state.newsalvations.value,
-      notes: this.state.notes.value
-    }
+      notes: this.state.notes.value,
+    };
 
     fetch(`${config.API_ENDPOINT}/api/addresses`, {
-          method: 'POST',
-          body: JSON.stringify(newAddress),
-          headers: {
-            'content-type': 'application/json',
-          },
-        })
-        .then(res => {
-          return res.json()
-        })
-        .then((data) => {
-          this.context.handleAddAddress(data)
-          Swal.fire('Congrats!', 'Address saved', 'success')
-          .then(() => {
-          this.props.history.goBack()
-          })
-        })
-        .catch(error => {
-          Swal.fire('Oops!', 'Address failed', 'error')
-          console.error(error)
-          this.setState({ error })
-
-        })
-      }
-
+      method: "POST",
+      body: JSON.stringify(newAddress),
+      headers: {
+        "content-type": "application/json",
+      },
+    })
+      .then((res) => {
+        return res.json();
+      })
+      .then((data) => {
+        this.context.handleAddAddress(data);
+        Swal.fire("Congrats!", "Address saved", "success").then(() => {
+          this.props.history.goBack();
+        });
+      })
+      .catch((error) => {
+        Swal.fire("Oops!", "Address failed", "error");
+        console.error(error);
+        this.setState({ error });
+      });
+  };
 
   handleClickCancel = () => {
-    this.props.history.push('/main/users')
+    this.props.history.push("/main/users");
   };
 
   render() {
-    const { salvation } = this.state
+    const { salvation } = this.state;
     return (
-      <section className='AddAddress'>
-        <h2 className='AddAddressHeader'>Add Address</h2>
+      <section className="AddAddress">
+        <h2 className="AddAddressHeader">Add Address</h2>
         <form
-          className='AddAddress__form'
+          className="AddAddress__form"
           onSubmit={(e) => this.handleFormSubmit(e)}
         >
-          <div className='formInfo'>
-            <label htmlFor='street'>
-              Street:
-              {' '}
-              <Required/> {' '}
+          <div className="formInfo">
+            <label htmlFor="team">
+              Team: <Required />{" "}
             </label>
             <input
-              type='text'
-              name='street'
-              id='street'
+              type="text"
+              name="team"
+              id="team"
+              aria-label="Team"
+              placeholder="1"
+              onChange={this.handleAddressTeam}
+              required
+            />
+          </div>
+          <div className="formInfo">
+            <label htmlFor="street">
+              Street: <Required />{" "}
+            </label>
+            <input
+              type="text"
+              name="street"
+              id="street"
               aria-label="Street"
-              placeholder='123 Lake Ln'
+              placeholder="123 Lake Ln"
               onChange={this.handleAddressStreet}
               required
             />
           </div>
-          <div className='formInfo'>
-            <label htmlFor='city'>
-              City:
-              {' '}
-              <Required/> {' '}
+          <div className="formInfo">
+            <label htmlFor="city">
+              City: <Required />{" "}
             </label>
             <input
-              type='text'
-              name='city'
-              id='city'
+              type="text"
+              name="city"
+              id="city"
               aria-label="city"
-              placeholder='Fort Worth'
+              placeholder="Fort Worth"
               onChange={this.handleAddressCity}
               required
             />
           </div>
-          <div className='formInfo'>
-            <label htmlFor='state'>
-              State:
-              {' '}
-              <Required/> {' '}
+          <div className="formInfo">
+            <label htmlFor="apt">Apartment: </label>
+            <input
+              type="text"
+              name="apt"
+              id="apt"
+              defaultValue="N/A"
+              onChange={this.handleAddressApt}
+            />
+          </div>
+          <div className="formInfo">
+            <label htmlFor="state">
+              State: <Required />{" "}
             </label>
             <input
-              type='text'
-              name='state'
-              id='state'
+              type="text"
+              name="state"
+              id="state"
               aria-label="state"
-              placeholder='LA'
+              placeholder="LA"
               onChange={this.handleAddressState}
               required
             />
           </div>
-          <div className='formInfo'>
-            <label htmlFor='zip'>
-              Zip:
-              {' '}
-            </label>
+          <div className="formInfo">
+            <label htmlFor="zip">Zip: </label>
             <input
-              type='text'
-              name='zip'
-              id='zip'
-              defaultValue='N/A'
+              type="text"
+              name="zip"
+              id="zip"
+              defaultValue="N/A"
               aria-label="zip"
               onChange={this.handleAddressZip}
               required
             />
           </div>
-          <div className='formInfo'>
-            <label htmlFor='name'>
-              Name:
-              {' '}
-            </label>
+          <div className="formInfo">
+            <label htmlFor="name">Name: </label>
             <input
-              type='text'
-              name='name'
-              id='name'
-              defaultValue='N/A'
+              type="text"
+              name="name"
+              id="name"
+              defaultValue="N/A"
               onChange={this.handleAddressName}
             />
           </div>
-          <div className='formInfo'>
-            <label htmlFor='email'>
-              Email:
-              {' '}
-            </label>
+          <div className="formInfo">
+            <label htmlFor="email">Email: </label>
             <input
-              type='text'
-              name='email'
-              id='email'
-              defaultValue='N/A'
+              type="text"
+              name="email"
+              id="email"
+              defaultValue="N/A"
               onChange={this.handleAddressEmail}
             />
           </div>
-          <div className='formInfo'>
-            <label htmlFor='gospel'>
-              Was the Gospel presented?
-              {' '}
-            </label>
+          <div className="formInfo">
+            <label htmlFor="gospel">Was the Gospel presented? </label>
             <label>
-              <input type="radio" name="gospel" id="yes" onChange={this.handleAddressGospelPresentation}/> Yes {' '}
-              <input type="radio" name="gospel" id="no" onChange={this.handleAddressGospelPresentation}/> No
+              <input
+                type="radio"
+                name="gospel"
+                id="yes"
+                onChange={this.handleAddressGospelPresentation}
+              />{" "}
+              Yes{" "}
+              <input
+                type="radio"
+                name="gospel"
+                id="no"
+                onChange={this.handleAddressGospelPresentation}
+              />{" "}
+              No
             </label>
           </div>
-          <div className='formInfo'>
-            <label htmlFor='salvation'>
-              Were there new professions of faith?
-              {' '}
+          <div className="formInfo">
+            <label htmlFor="salvation">
+              Were there new professions of faith? <Required />{" "}
             </label>
             <input
-              type='number'
-              name='salvation'
-              id='salvation'
-              defaultValue='0'
-              min='0'
-              max='1'
-              required
-              value={salvation}
+              type="number"
+              name="salvation"
+              id="salvation"
+              defaultValue="0"
+              min="0"
+              max="1"
               onChange={this.handleAddressNewSalvations}
             />
           </div>
-          <div className='formInfo'>
-            <label htmlFor='notes'>
-              Notes
-              {' '}
-            </label>
+          <div className="formInfo">
+            <label htmlFor="notes">Notes </label>
             <textarea
-              name='notes'
-              id='notes'
-              defaultValue='N/A'
+              name="notes"
+              id="notes"
+              defaultValue="N/A"
               onChange={this.handleAddressNotes}
             />
-           </div>
-          
-          <div className='AddAddress__buttons'>
-            <button type='button' onClick={this.props.history.goBack}>
+          </div>
+
+          <div className="AddAddress__buttons">
+            <button type="button" onClick={this.props.history.goBack}>
               Cancel
-            </button>
-            {' '}
-            <button type='submit'>Save</button>
+            </button>{" "}
+            <button type="submit">Save</button>
           </div>
         </form>
       </section>

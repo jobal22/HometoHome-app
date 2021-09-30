@@ -1,59 +1,59 @@
-import React, { Component } from 'react'
-import { Link } from 'react-router-dom'
-import HometoHomeContext from '../Context/HometoHomeContext'
-import config from '../config'
-import PropTypes from 'prop-types'
-import './AddressCard.css';
+import React, { Component } from "react";
+import { Link } from "react-router-dom";
+import HometoHomeContext from "../Context/HometoHomeContext";
+import config from "../config";
+import PropTypes from "prop-types";
+import "./AddressCard.css";
 
 export default class AddressCard extends Component {
-
   static contextType = HometoHomeContext;
 
-  handleClickDelete = e => {
-    e.preventDefault()
-    const addressId = this.props.id
+  handleClickDelete = (e) => {
+    e.preventDefault();
+    const addressId = this.props.id;
 
     fetch(`${config.API_ENDPOINT}/api/addresses/${addressId}`, {
-      method: 'DELETE',
+      method: "DELETE",
       headers: {
-        'content-type': 'application/json'
+        "content-type": "application/json",
       },
     })
-      .then(res => {
-        if (!res.ok)
-          return res.json().then(e => Promise.reject(e))
+      .then((res) => {
+        if (!res.ok) return res.json().then((e) => Promise.reject(e));
       })
       .then(() => {
-          this.context.deleteAddress(addressId)
+        this.context.deleteAddress(addressId);
       })
-      .catch(error => {
-        console.error('there is an error', { error })
-      })
-  }
+      .catch((error) => {
+        console.error("there is an error", { error });
+      });
+  };
 
   render() {
-    const {id, number, street, city, state, zip} = this.props
+    const { id, team, number, apt, street, city, state, zip } = this.props;
+    // console.log("hey", team);
     return (
-      <div className='AddressCards'>
-        <section className='addresses'>
-          <div className='ADL'>
-            <Link className='addressesLink' to={`/main/address/${id}`}>
-              <p className='addressContent' >{number}{' '}{street}{' '}{city}{' '}{state}{' '}{zip}{' '}</p>
+      <div className="AddressCards">
+        <section className="addresses">
+          <div className="ADL">
+            <Link className="addressesLink" to={`/main/address/${id}`}>
+              <p className="addressContent">
+                {number} {apt} {street} {city} {state} {zip}{" "}
+              </p>
             </Link>
           </div>
-          <div className='ADB'>
+          <div className="ADB">
             <button
-              className='addressesDeleteButton'
-              type='button'
+              className="addressesDeleteButton"
+              type="button"
               onClick={this.handleClickDelete}
             >
               remove
             </button>
-            </div>
-
+          </div>
         </section>
       </div>
-    )
+    );
   }
 }
 
@@ -62,5 +62,5 @@ AddressCard.propTypes = {
   street: PropTypes.string,
   city: PropTypes.string,
   state: PropTypes.string,
-  zip: PropTypes.number
-}
+  zip: PropTypes.number,
+};
