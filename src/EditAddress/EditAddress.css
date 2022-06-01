@@ -10,12 +10,12 @@
     padding-bottom: 40px;
 }
 
-.EditAddressHeader {
+/* .EditAddressHeader {
     font-family: 'Baloo Chettan 2', cursive;
-}
+} */
 
 .EditAddress__form {
-    font-family: 'Roboto', sans-serif;
+    /* font-family: 'Roboto', sans-serif; */
     font-size: 20px;
     padding-bottom: 30px;
 }
@@ -33,7 +33,7 @@
     color: white;
     font-size: 18px;
     position: relative;
-    font-family: 'Baloo Chettan 2', cursive;
+    /* font-family: 'Baloo Chettan 2', cursive; */
     background-color: #0e2c3b;
     border-radius: 7px;
 }
@@ -44,12 +44,13 @@
 }
 
 .AddressSubmit {
-    background-color: #0e2c3b;
-    color: white;
+    background-color: #eeede9;
+    font-family: Open Sans;
+    color: black;
     padding: 5px;
     border-radius: 7px;
     border:none;
-    font-size: 20px;
+    /* font-size: 20px; */
     margin-left: 20px;
     margin-right: 10px;
 }

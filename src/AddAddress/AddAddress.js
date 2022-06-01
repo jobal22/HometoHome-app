@@ -24,6 +24,10 @@ export default class AddAddress extends React.Component {
       touched: false,
       value: "",
     },
+    number: {
+      touched: false,
+      value: "",
+    },
     street: {
       touched: false,
       value: "",
@@ -64,12 +68,26 @@ export default class AddAddress extends React.Component {
       touched: false,
       value: "N/A",
     },
+    team_leader: {
+      touched: false,
+      value: "N/A",
+    },
+    follow_up: {
+      touched: false,
+      value: "N/A",
+    },
   };
 
   handleAddressTeam = (e) => {
     let { team } = this.state;
     team.value = e.target.value;
     this.setState({ team });
+  };
+
+  handleAddressNumber = (e) => {
+    let { number } = this.state;
+    number.value = e.target.value;
+    this.setState({ number });
   };
 
   handleAddressStreet = (e) => {
@@ -132,10 +150,23 @@ export default class AddAddress extends React.Component {
     this.setState({ notes });
   };
 
+  handleAddressTeamLeader = (e) => {
+    let { team_leader } = this.state;
+    team_leader.value = e.target.value;
+    this.setState({ team_leader });
+  };
+
+  handleAddressFollowUp = (e) => {
+    let { follow_up } = this.state;
+    follow_up.value = e.target.value;
+    this.setState({ follow_up });
+  };
+
   handleFormSubmit = (e) => {
     e.preventDefault(e);
     const newAddress = {
       team: this.state.team.value,
+      number: this.state.number.value,
       street: this.state.street.value,
       apt: this.state.apt.value,
       city: this.state.city.value,
@@ -146,6 +177,8 @@ export default class AddAddress extends React.Component {
       gospelpresentation: this.state.gospelpresentation.value,
       newsalvations: this.state.newsalvations.value,
       notes: this.state.notes.value,
+      team_leader: this.state.team_leader.value,
+      follow_up: this.state.follow_up.value,
     };
 
     fetch(`${config.API_ENDPOINT}/api/addresses`, {
@@ -189,6 +222,7 @@ export default class AddAddress extends React.Component {
               Team: <Required />{" "}
             </label>
             <input
+              className="textInfo1"
               type="text"
               name="team"
               id="team"
@@ -199,10 +233,41 @@ export default class AddAddress extends React.Component {
             />
           </div>
           <div className="formInfo">
+            <label htmlFor="team_leader">
+              Team Leader: <Required />{" "}
+            </label>
+            <input
+              className="textInfo11"
+              type="text"
+              name="team_leader"
+              id="team_leader"
+              aria-label="Team Leader"
+              placeholder="Brad"
+              onChange={this.handleAddressTeamLeader}
+              required
+            />
+          </div>
+          <div className="formInfo">
+            <label htmlFor="number">
+              Number: <Required />{" "}
+            </label>
+            <input
+              className="textInfo10"
+              type="text"
+              name="number"
+              id="street"
+              aria-label="Street"
+              placeholder="123"
+              onChange={this.handleAddressNumber}
+              required
+            />
+          </div>
+          <div className="formInfo">
             <label htmlFor="street">
               Street: <Required />{" "}
             </label>
             <input
+              className="textInfo"
               type="text"
               name="street"
               id="street"
@@ -213,10 +278,22 @@ export default class AddAddress extends React.Component {
             />
           </div>
           <div className="formInfo">
+            <label htmlFor="apt">Apartment: </label>
+            <input
+              className="textInfo4"
+              type="text"
+              name="apt"
+              id="apt"
+              defaultValue="N/A"
+              onChange={this.handleAddressApt}
+            />
+          </div>
+          <div className="formInfo">
             <label htmlFor="city">
               City: <Required />{" "}
             </label>
             <input
+              className="textInfo3"
               type="text"
               name="city"
               id="city"
@@ -227,20 +304,11 @@ export default class AddAddress extends React.Component {
             />
           </div>
           <div className="formInfo">
-            <label htmlFor="apt">Apartment: </label>
-            <input
-              type="text"
-              name="apt"
-              id="apt"
-              defaultValue="N/A"
-              onChange={this.handleAddressApt}
-            />
-          </div>
-          <div className="formInfo">
             <label htmlFor="state">
               State: <Required />{" "}
             </label>
             <input
+              className="textInfo5"
               type="text"
               name="state"
               id="state"
@@ -253,6 +321,7 @@ export default class AddAddress extends React.Component {
           <div className="formInfo">
             <label htmlFor="zip">Zip: </label>
             <input
+              className="textInfo6"
               type="text"
               name="zip"
               id="zip"
@@ -265,6 +334,7 @@ export default class AddAddress extends React.Component {
           <div className="formInfo">
             <label htmlFor="name">Name: </label>
             <input
+              className="textInfo7"
               type="text"
               name="name"
               id="name"
@@ -275,6 +345,7 @@ export default class AddAddress extends React.Component {
           <div className="formInfo">
             <label htmlFor="email">Email: </label>
             <input
+              className="textInfo8"
               type="text"
               name="email"
               id="email"
@@ -283,7 +354,7 @@ export default class AddAddress extends React.Component {
             />
           </div>
           <div className="formInfo">
-            <label htmlFor="gospel">Was the Gospel presented? </label>
+            <label htmlFor="gospel">Was the Gospel presented? </label>{" "}
             <label>
               <input
                 type="radio"
@@ -306,6 +377,7 @@ export default class AddAddress extends React.Component {
               Were there new professions of faith? <Required />{" "}
             </label>
             <input
+              className="numbInfo"
               type="number"
               name="salvation"
               id="salvation"
@@ -316,8 +388,28 @@ export default class AddAddress extends React.Component {
             />
           </div>
           <div className="formInfo">
+            <label htmlFor="follow_up">Needs Follow Up?</label>{" "}
+            <label>
+              <input
+                type="radio"
+                name="follow_up"
+                id="yes"
+                onChange={this.handleAddressFollowUp}
+              />{" "}
+              Yes{" "}
+              <input
+                type="radio"
+                name="follow_up"
+                id="no"
+                onChange={this.handleAddressFollowUp}
+              />{" "}
+              No
+            </label>
+          </div>
+          <div className="formInfo">
             <label htmlFor="notes">Notes </label>
             <textarea
+              className="notesInfo"
               name="notes"
               id="notes"
               defaultValue="N/A"
@@ -325,11 +417,17 @@ export default class AddAddress extends React.Component {
             />
           </div>
 
-          <div className="AddAddress__buttons">
-            <button type="button" onClick={this.props.history.goBack}>
+          <div className="AddressSubmit__buttons">
+            <button
+              className="AddressSubmit"
+              type="button"
+              onClick={this.props.history.goBack}
+            >
               Cancel
             </button>{" "}
-            <button type="submit">Save</button>
+            <button className="AddressSubmit" type="submit">
+              Save
+            </button>
           </div>
         </form>
       </section>

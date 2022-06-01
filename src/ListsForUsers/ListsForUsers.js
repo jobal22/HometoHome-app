@@ -76,8 +76,11 @@ export default class ListsForUsers extends Component {
     const list = findList(lists, listId) || {};
     const addressId = this.props.match.params.addressId;
 
-    const address = addresses.filter((address) => address.team == addressId);
-    console.log("danny", address);
+    const address = addresses.filter(
+      (address) =>
+        address.team == addressId && address.gospelpresentation == "NA"
+    );
+    // console.log("danny", address);
     // const address = addresses.filter(
     //   (address) =>
     //     list.gpid == address.gospelpresentation &&

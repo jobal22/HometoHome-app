@@ -1,5 +1,6 @@
 import React, { Component } from "react";
-import { Route, Link } from "react-router-dom";
+import "bootstrap/dist/css/bootstrap.css";
+import { BrowserRouter, Route, Link } from "react-router-dom";
 import HometoHomeContext from "../Context/HometoHomeContext";
 import HomePage from "../HomePage/HomePage.js";
 import Administration from "../Administration/Administration.js";
@@ -121,34 +122,35 @@ export default class App extends Component {
       deleteAddress: this.handleDeleteAddress,
     };
     const { loading } = this.state;
+    console.log("here", contextValue);
     return (
-      <div className="App">
-        <nav className="App__nav">
-          <Link className="navLink" to={"/main"}>
-            <img className="logo img" src={logo} alt="Logo" />
-          </Link>
-          <div className="topnav">
-            <div className="hamburger">
-              <HM />
-            </div>
-          </div>
-        </nav>
-        <main className="main">
-          <div>
-            <HometoHomeContext.Provider value={contextValue}>
-              <div className="App__link">
-                <main className="App__main">{this.renderMainRoutes()}</main>
+      <BrowserRouter>
+        <div className="grid-container">
+          <header>
+            <Link className="navLink" to={"/main"}>
+              <img className="logo img" src={logo} alt="Logo" />
+            </Link>
+            <div className="topnav">
+              <div className="hamburger">
+                <HM />
               </div>
-            </HometoHomeContext.Provider>
-          </div>
-          {loading ? <LoadingSpinner /> : <></>}
-        </main>
-        <div className="footer">
-          <footer className="App__footer">
-            <p className="footerText">Share the Gospel with Your Neighbors</p>
+            </div>
+          </header>
+          <main className="main">
+            <div>
+              <HometoHomeContext.Provider value={contextValue}>
+                <div className="App__link">
+                  <main className="App__main">{this.renderMainRoutes()}</main>
+                </div>
+              </HometoHomeContext.Provider>
+            </div>
+            {loading ? <LoadingSpinner /> : <></>}
+          </main>
+          <footer className="">
+            <p>Plant | Water | Grow</p>
           </footer>
         </div>
-      </div>
+      </BrowserRouter>
     );
   }
 }

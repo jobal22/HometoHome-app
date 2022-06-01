@@ -27,9 +27,9 @@ export default class Users extends Component {
     var sorted = Object.keys(uniq).sort((a, b) => uniq[a] < uniq[b]);
     return (
       <div className="Users">
-        <header className="Header">
-          <h1>Teams</h1>
-        </header>
+        <div className="">
+          <h1 className="title">Teams</h1>
+        </div>
         <ul className="Users__list">
           {sorted.map((address) => (
             <Link
@@ -37,7 +37,7 @@ export default class Users extends Component {
               key={address.id}
               to={`/main/users/address/${address}`}
             >
-              <h1>Team {address}</h1>
+              <h1 className="listLinkTx">Team {address}</h1>
             </Link>
           ))}
         </ul>

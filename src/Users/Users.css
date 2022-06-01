@@ -1,95 +1,34 @@
 .Users {
-  padding-top: 120px;
-  padding-bottom: 50px;
-  margin-bottom: 60px;
+  text-align: center;
 }
 
 .Users__list {
-    list-style-type: none;
-    min-height: 200px;
-    max-width: 400px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 30px 30px;
-    border-radius: 10px;
-    font-family: 'Baloo Chettan 2', cursive;
-    margin-bottom: 50px;
-    background-color: #A4B1cA;
+    display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      width: 300px;
+    
+      margin: 10px auto;
   }
   
 .UsersListLink {
-    font-size: 20px;
-    margin: 0 0 8px auto;
-    padding: 8px 16px;
-    text-decoration: none;
-    display: inline-block;  
-    text-decoration: underline;
-    color: black;
-    text-align: center;
+    list-style: none;
+      border: 1px solid #899daa;
+      border-radius: 10px;
+      width: 100px;
+      margin: 10px auto;
+      text-decoration: none;
+      padding: 10px;
   }
 
-  .UsersListLink:hover {
-    color: white;
+  .UsersListLink:active {
+    text-decoration: none;
     cursor: pointer;
   }
-
-  .ULNum{
-    display: inline;
-    position: relative;
-    top: 40px;
-    right: 20px;
-  }
-  
-  .UserAddressNumbers {
-    width: 20px;
-    float: right;
-    font-size: 15px;
+  .listLinkTx {
+    font-size: 20px;
     font-weight: bold;
+    color: #314a6b;
   }
-
-@media screen and (max-width: 425px) {
-  .Users__list {
-    max-width: 330px;
+  .listLinkTx:active {
+    color: #899daa;
   }
-}
-
-
-@media screen and (min-width: 1230px) {
-  .Users {
-    padding-bottom: 150px;
-  }
-  
-  .Users__list {
-    list-style-type: none;
-    min-height: 400px;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 30px 30px;
-    border-radius: 10px;
-    font-family: 'Baloo Chettan 2', cursive;
-    margin-bottom: 50px;
-    background-color: #A4B1cA;
-  
-  }
-  
-.UsersListLink {
-    font-size: 30px;
-    margin: 0 0 8px auto;
-    padding: 8px 16px;
-    text-decoration: none;
-    display: inline-block;  
-    text-decoration: underline;
-    color: black;
-    text-align: center;
-  }
-
-.ULNum{
-  display: inline;
-  position: relative;
-  top: 60px;
-  right: 20px;
-}
-
-
-}

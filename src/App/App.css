@@ -1,4 +1,4 @@
-.App {
+/* .App {
     font-family: "Open Sans",
     sans-serif; 
     font-size: 20px;
@@ -10,13 +10,14 @@
     min-height: 95vh;
     padding-bottom: 80px;
     min-width: 373px;
-  }
+  } */
+  
   
   .App__nav {
     padding-top: 1px;
     padding-bottom: 80px;
     background-color: #eeede9;
-    font-family: 'Shadows Into Light Two', cursive;
+    font-family: Open Sans;
     position: fixed;
     top: 0;
     left: 0;
@@ -26,7 +27,7 @@
 
   }
 
-
+/* 
   .App__footer {
     position: absolute;
     width: 100%;
@@ -35,11 +36,11 @@
     padding-top: 3px;
     padding-bottom: 1px;
     font-size: 20px;
-    font-family: 'Shadows Into Light Two', cursive;
-  }
+    font-family: Open Sans;
+  } */
 
   .logo {
-    width: 250px;
+    width: 50px;
     position: absolute; 
     left: 50%;
     transform: translate(-50%);
@@ -48,12 +49,12 @@
     text-align: center;
   }
 
-  @media screen and (min-width: 1230px) {
+  /* @media screen and (min-width: 1230px) {
     .App__nav {
       padding-top: 1px;
       padding-bottom: 110px;
       background-color: #eeede9;
-      font-family: 'Shadows Into Light Two', cursive;
+      font-family: Open Sans;
       position: fixed;
       top: 0;
       left: 0;
@@ -79,7 +80,7 @@
       padding-top: 1px;
       padding-bottom: 1px;
       font-size: 30px;
-      font-family: 'Shadows Into Light Two', cursive;
+      font-family: Open Sans;
     }
   
-  }
+  } */
