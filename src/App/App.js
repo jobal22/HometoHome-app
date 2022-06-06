@@ -92,7 +92,7 @@ export default class App extends Component {
         <Route exact path="/" component={LandingPage} />
         <Route exact path="/main" component={HomePage} />
         <Route path="/main/admin" component={Administration} />
-        <Route exact path="/main/users" component={Users} />
+        <Route exact path="/users" component={Users} />
         <Route
           path="/main/users/address/:addressId"
           component={ListsForUsers}
