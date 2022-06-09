@@ -19,13 +19,13 @@ export default class List extends Component {
         list.gpid == address.gospelpresentation &&
         list.nsid == address.newsalvations
     );
-    // console.log("nownownow", address);
+    console.log("nownownow", list.name);
     return (
       <div className="listContainer">
-        <section className="list">
-          <header className="list-header">
+        <div className="list">
+          <div className="list-header">
             <h2>{list.name}</h2>
-          </header>
+          </div>
 
           <div className="addAddresses__button">
             <button className="addAddresses" type="submit">
@@ -55,7 +55,7 @@ export default class List extends Component {
               />
             ))}
           </div>
-        </section>
+        </div>
       </div>
     );
   }

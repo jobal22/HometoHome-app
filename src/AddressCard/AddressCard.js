@@ -34,7 +34,7 @@ export default class AddressCard extends Component {
     // console.log("hey", team);
     return (
       <div className="AddressCards">
-        <section className="addresses">
+        <div className="addresses">
           <div className="ADL">
             <Link className="addressesLink" to={`/main/address/${id}`}>
               <p className="addressContent">
@@ -42,7 +42,7 @@ export default class AddressCard extends Component {
               </p>
             </Link>
           </div>
-          <div className="ADB">
+          {/* <div className="ADB">
             <button
               className="addressesDeleteButton"
               type="button"
@@ -50,8 +50,8 @@ export default class AddressCard extends Component {
             >
               remove
             </button>
-          </div>
-        </section>
+          </div> */}
+        </div>
       </div>
     );
   }
