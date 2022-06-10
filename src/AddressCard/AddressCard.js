@@ -35,13 +35,16 @@ export default class AddressCard extends Component {
     return (
       <div className="AddressCards">
         <div className="addresses">
-          <div className="ADL">
-            <Link className="addressesLink" to={`/main/address/${id}`}>
-              <p className="addressContent">
-                {number} {apt} {street} {city} {state} {zip}{" "}
-              </p>
-            </Link>
-          </div>
+          <ol className="ADL">
+            <li>
+              <Link className="addressesLink" to={`/main/address/${id}`}>
+                <p className="addressContent">
+                  {number} {apt} {street} {city} {state} {zip}{" "}
+                </p>
+              </Link>
+            </li>
+          </ol>
+
           {/* <div className="ADB">
             <button
               className="addressesDeleteButton"

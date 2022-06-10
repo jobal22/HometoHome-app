@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import HometoHomeContext from "../Context/HometoHomeContext";
 import "./Administration.css";
-import Lists from "../Lists/Lists.js";
+import ListCat from "../ListCat/ListCat";
 
 export default class Administration extends Component {
   static defaultProps = {
@@ -13,13 +13,13 @@ export default class Administration extends Component {
 
   render() {
     const { addresses = [], lists = [] } = this.context;
-    console.log("here", lists);
+    console.log("here", this.props);
     return (
       <div className="Administration">
-        <div className="adminPage">
+        <div className="adminPage1">
           {lists.map((list) => (
             <div className="adminList" key={list.id}>
-              <Lists
+              <ListCat
                 key={list.id}
                 id={list.id}
                 name={list.name}

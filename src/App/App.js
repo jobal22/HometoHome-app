@@ -3,7 +3,8 @@ import "bootstrap/dist/css/bootstrap.css";
 import { BrowserRouter, Route, Link } from "react-router-dom";
 import HometoHomeContext from "../Context/HometoHomeContext";
 import HomePage from "../HomePage/HomePage.js";
-import Administration from "../Administration/Administration.js";
+import AdministrationList from "../AdministrationList/AdministrationList.js";
+import Administration from "../Administration/Administration";
 import EditAddress from "../EditAddress/EditAddress.js";
 import Addresses from "../Addresses/Addresses.js";
 import AddAddress from "../AddAddress/AddAddress.js";
@@ -91,7 +92,12 @@ export default class App extends Component {
       <>
         <Route exact path="/" component={LandingPage} />
         <Route exact path="/main" component={HomePage} />
-        <Route path="/main/admin" component={Administration} />
+        <Route exact path="/admin" component={Administration} />
+        <Route
+          exact
+          path="/adminList/:adminListId"
+          component={AdministrationList}
+        />
         <Route exact path="/users" component={Users} />
         <Route
           path="/main/users/address/:addressId"
@@ -127,7 +133,7 @@ export default class App extends Component {
       <BrowserRouter>
         <div className="grid-container">
           <header>
-            <Link className="navLink" to={"/main"}>
+            <Link className="navLink" to={"/users"}>
               <img className="logo img" src={logo} alt="Logo" />
             </Link>
             <div className="topnav">

@@ -1,6 +1,6 @@
-import React from 'react';
-import { bool } from 'prop-types';
-import { StyledMenu } from './Menu.styled';
+import React from "react";
+import { bool } from "prop-types";
+import { StyledMenu } from "./Menu.styled";
 
 const Menu = ({ open, ...props }) => {
   const isHidden = open ? true : false;
@@ -11,10 +11,10 @@ const Menu = ({ open, ...props }) => {
       <a href="/" tabIndex={tabIndex}>
         About
       </a>
-      <a href="/main/admin" tabIndex={tabIndex}>
+      <a href="/adminList" tabIndex={tabIndex}>
         Admin
       </a>
-      <a href="/main/users" tabIndex={tabIndex}>
+      <a href="/users" tabIndex={tabIndex}>
         Users
       </a>
       <a href="/help" tabIndex={tabIndex}>

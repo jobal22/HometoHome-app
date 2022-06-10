@@ -24,13 +24,20 @@ export default class Users extends Component {
         a[b.ad] = (a[b.ad] || 0) + b.count;
         return a;
       }, {});
-    var sorted = Object.keys(uniq).sort((a, b) => uniq[a] < uniq[b]);
+    // var sorted = Object.keys(uniq).sort((a, b) => uniq[a] < uniq[b]);
+    var uniqueChars = ads.filter((element, index) => {
+      return ads.indexOf(element) === index;
+    });
+    var sorted = uniqueChars.sort(function (a, b) {
+      return a - b;
+    });
+    console.log("danny", addresses);
     return (
       <div className="Users">
         <div className="">
           <h1 className="title">Teams</h1>
         </div>
-        <ul className="Users__list">
+        <ol className="Users__list">
           {sorted.map((address) => (
             <Link
               className="UsersListLink"
@@ -40,7 +47,7 @@ export default class Users extends Component {
               <h1 className="listLinkTx">Team {address}</h1>
             </Link>
           ))}
-        </ul>
+        </ol>
         {/* <ul className="Users__list">
           {lists.map((list) => (
             <li key={list.id}>

@@ -1,19 +1,19 @@
-.adminPage {
-    padding-top: 150px;
+.adminPage1 {
+  padding-top: 30px;
+}
+
+@media screen and (min-width: 1230px) {
+  .adminPage {
+    padding-top: 170px;
+    padding-bottom: 120px;
+    display: flex;
+    width: fit-content;
+    margin: auto;
   }
 
-  @media screen and (min-width: 1230px) {
-    .adminPage {
-      padding-top: 170px;
-      padding-bottom: 120px;
-      display: flex;
-      width: fit-content;
-      margin: auto;
-    }
-  
-    .adminList{
-      margin-left: 10px;
-      margin-right: 10px;
-      position: relative;
-    }
+  .adminList {
+    margin-left: 10px;
+    margin-right: 10px;
+    position: relative;
   }
+}

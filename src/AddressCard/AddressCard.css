@@ -7,15 +7,21 @@
 .addresses {
     padding: 8px 0 0 0;
     text-align: center;
-    font-family: 'Roboto', sans-serif;
+    /* font-family: 'Roboto', sans-serif; */
     font-size: 16px;
-    text-shadow: 1px 1px 28px rgba(5, 5, 5, 0.247);
-    display: flex;
-}
+    /* text-shadow: 1px 1px 28px rgba(5, 5, 5, 0.247); */
+    display: flex;}
 
 .ADL {
-    width: 280px;
+    /* width: 280px; */
+    clear: both;
+    list-style: none;
+}
 
+.ADL li {
+  margin: 5px 5px;
+  position: relative;
+  counter-increment: inst;
 }
 
 .addressesLink {
