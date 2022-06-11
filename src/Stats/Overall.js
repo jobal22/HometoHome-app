@@ -2,7 +2,7 @@ import React, { useCallback, useState, useContext, Component } from "react";
 import HometoHomeContext from "../Context/HometoHomeContext";
 import { PieChart, Pie, Cell, Tooltip } from "recharts";
 import { findList } from "../address-helpers.js";
-import "./Example.css";
+import "./Overall.css";
 
 // const data = [
 //   { name: "Group A", value: 400 },
@@ -40,7 +40,7 @@ const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 //   );
 // };
 
-export default class Example extends Component {
+export default class Overall extends Component {
   static defaultProps = {
     match: {
       params: {},

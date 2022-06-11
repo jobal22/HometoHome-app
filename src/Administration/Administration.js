@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import HometoHomeContext from "../Context/HometoHomeContext";
 import "./Administration.css";
 import ListCat from "../ListCat/ListCat";
-import Example from "./Example";
+import Overall from "../Stats/Overall";
 
 export default class Administration extends Component {
   static defaultProps = {
@@ -17,6 +17,7 @@ export default class Administration extends Component {
     return (
       <div className="Administration">
         <div className="adminPage1">
+          <Overall />
           {lists.map((list) => (
             <div className="adminList" key={list.id}>
               <ListCat
@@ -33,7 +34,6 @@ export default class Administration extends Component {
               />
             </div>
           ))}
-          <Example />
         </div>
       </div>
     );
