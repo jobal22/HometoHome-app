@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import HometoHomeContext from "../Context/HometoHomeContext";
 import "./Administration.css";
 import ListCat from "../ListCat/ListCat";
+import Example from "./Example";
 
 export default class Administration extends Component {
   static defaultProps = {
@@ -13,7 +14,6 @@ export default class Administration extends Component {
 
   render() {
     const { addresses = [], lists = [] } = this.context;
-    console.log("here", this.props);
     return (
       <div className="Administration">
         <div className="adminPage1">
@@ -33,6 +33,7 @@ export default class Administration extends Component {
               />
             </div>
           ))}
+          <Example />
         </div>
       </div>
     );
