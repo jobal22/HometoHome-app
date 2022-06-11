@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const StyledBurger = styled.button`
   position: flex;
@@ -16,7 +16,7 @@ export const StyledBurger = styled.button`
   z-index: 10;
   :focus {
     outline: none !important;
-  }    
+  }
 
   spana {
     width: 1.5rem;
@@ -34,10 +34,10 @@ export const StyledBurger = styled.button`
     border-radius: 10px;
     transition: all 0.3s linear;
     position: relative;
-    transform-origin: 12px 12px ;
+    transform-origin: 12px 12px;
     :nth-child(2) {
-      opacity: ${({ open }) => open ? '0' : '1'};
-      transform: ${({ open }) => open ? 'translateX(20px)' : 'translateX(0)'};
+      opacity: ${({ open }) => (open ? "0" : "1")};
+      transform: ${({ open }) => (open ? "translateX(20px)" : "translateX(0)")};
     }
   }
 
@@ -48,9 +48,9 @@ export const StyledBurger = styled.button`
     border-radius: 10px;
     transition: all 0.3s linear;
     position: relative;
-    transform-origin: 5px -5px;
+    transform-origin: 3px -3px;
     :nth-child(3) {
-      transform: ${({ open }) => open ? 'rotate(-90deg)' : 'rotate(0)'};
+      transform: ${({ open }) => (open ? "rotate(-90deg)" : "rotate(0)")};
     }
   }
 `;

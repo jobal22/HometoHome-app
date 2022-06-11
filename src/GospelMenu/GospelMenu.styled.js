@@ -1,11 +1,11 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const StyledMenu = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: center;
   background: #0e2c3b;
-  transform: ${({ open }) => open ? 'translateX(-100)' : 'translateX(-100%)'};
+  transform: ${({ open }) => (open ? "translateX(-100)" : "translateX(-100%)")};
   height: 650px;
   text-align: left;
   padding-top: 35px;
@@ -20,9 +20,9 @@ export const StyledMenu = styled.nav`
   max-width: 350px;
 
   h1 {
-      color: white;
-      padding-left: 20px;
-      text-decoration: underline;
+    color: white;
+    padding-left: 20px;
+    text-decoration: underline;
   }
 
   h2 {
@@ -45,15 +45,15 @@ export const StyledMenu = styled.nav`
     }
   }
 
-  .dropdown{
+  .dropdown {
     margin-top: 30px;
     margin-bottom: 40px;
     border-radius: 7px;
-}
-  
+  }
+
   .dropdown-content {
-    display: none;
-    position: flex;
+    // display: none;
+    position: block;
     top: 60px;
     margin-left: 30px;
     background-color: transparent;
@@ -62,7 +62,7 @@ export const StyledMenu = styled.nav`
     border: 1px solid #bfb391;
     z-index: 1;
   }
-  
+
   .dropdown-content p {
     color: white;
     font-weight: bold;
@@ -71,9 +71,11 @@ export const StyledMenu = styled.nav`
     display: block;
   }
 
-.dropdown:hover .dropdown-content {display: block;}
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
 
-@media screen and (min-width: 1230px) {
+  @media screen and (min-width: 1230px) {
     margin-bottom: 250px;
-}
+  }
 `;

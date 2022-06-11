@@ -15,7 +15,10 @@ export default class Users extends Component {
 
   render() {
     const { addresses = [], lists = [] } = this.context;
-    const ads = addresses.map((a) => a.team);
+    const relevantAddresses = addresses.filter(
+      (a) => a.gospelpresentation === "NA" && a.newsalvations === 0
+    );
+    const ads = relevantAddresses.map((a) => a.team);
     var uniq = ads
       .map((ad) => {
         return { count: 1, ad: ad };
@@ -31,7 +34,7 @@ export default class Users extends Component {
     var sorted = uniqueChars.sort(function (a, b) {
       return a - b;
     });
-    console.log("danny", addresses);
+    // console.log("danny", relevantAddresses);
     return (
       <div className="Users">
         <div className="">

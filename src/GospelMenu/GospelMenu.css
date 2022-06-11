@@ -1,0 +1,21 @@
+.gpBoxTitle {
+  font-size: 17px;
+    text-transform: uppercase;
+    padding-left: 20px;
+    padding-right: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5rem;
+    color: white;
+    text-decoration: none;
+    background-color: transparent;
+    transition: color 0.3s linear;
+  
+    :focus {
+      outline: none !important;
+    }
+  
+    &:hover {
+      color: #bfb391;
+      cursor: pointer;
+    }
+}

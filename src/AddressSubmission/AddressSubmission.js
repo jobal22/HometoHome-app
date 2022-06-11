@@ -8,6 +8,13 @@ import "./AddressSubmission.css";
 import Swal from "sweetalert2";
 
 const Required = () => <span className="AddressSubmit__required">*</span>;
+// Date
+var currentDate = new Date();
+const currentDayOfMonth = currentDate.getDate();
+const currentMonth = currentDate.getMonth();
+const currentYear = currentDate.getFullYear();
+const dateString =
+  currentMonth + 1 + "-" + currentDayOfMonth + "-" + currentYear;
 
 export default class AddressSubmission extends Component {
   static propTypes = {
@@ -34,6 +41,7 @@ export default class AddressSubmission extends Component {
     newsalvations: 0,
     notes: "N/A",
     team_leader: "N/A",
+    created_at: dateString,
   };
 
   handleChangeName = (e) => {
@@ -58,7 +66,12 @@ export default class AddressSubmission extends Component {
 
   handleChangeTeamLeader = (e) => {
     this.setState({ team_leader: e.target.value });
+    console.log("heynow", e.target.value);
   };
+  // handleChangeCreatedAt = (e) => {
+  //   this.setState({ created_at: dateString });
+  //   console.log("JOBAL", dateString);
+  // };
 
   handleSubmit = (e, address) => {
     e.preventDefault();
@@ -70,6 +83,7 @@ export default class AddressSubmission extends Component {
       newsalvations,
       notes,
       team_leader,
+      created_at,
     } = this.state;
     const newAddress = {
       ...address,
@@ -79,6 +93,7 @@ export default class AddressSubmission extends Component {
       newsalvations,
       notes,
       team_leader,
+      created_at,
     };
     fetch(config.API_ENDPOINT + `/api/addresses/${addressId}`, {
       method: "PATCH",
@@ -108,6 +123,7 @@ export default class AddressSubmission extends Component {
     const { addressId } = this.props.match.params;
     const address = findAddress(addresses, addressId) || {};
     const { salvation, notes } = this.state;
+    console.log("eric", this.state);
     return (
       <div className="SubmissionAddress">
         <GHM />
@@ -192,7 +208,7 @@ export default class AddressSubmission extends Component {
                 className="numbInfo"
                 defaultValue="0"
                 min="0"
-                max="3"
+                max="300"
                 required
                 value={salvation}
                 onChange={this.handleChangeNewSalvations}
@@ -205,7 +221,7 @@ export default class AddressSubmission extends Component {
                 name="notes"
                 id="notes"
                 value={notes}
-                onChange={this.handleChangeNotes}
+                onChange={() => this.handleChangeNotes}
               />
             </div>
             <div className="AddressSubmit__buttons">

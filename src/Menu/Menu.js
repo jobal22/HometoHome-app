@@ -11,7 +11,7 @@ const Menu = ({ open, ...props }) => {
       <a href="/" tabIndex={tabIndex}>
         About
       </a>
-      <a href="/adminList" tabIndex={tabIndex}>
+      <a href="/admin" tabIndex={tabIndex}>
         Admin
       </a>
       <a href="/users" tabIndex={tabIndex}>
