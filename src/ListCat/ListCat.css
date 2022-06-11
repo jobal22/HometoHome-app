@@ -1,7 +1,7 @@
 .listCat {
   text-align: left;
   min-height: 240px;
-  max-width: 300px;
+  max-width: 250px;
   margin-left: auto;
   margin-right: auto;
   /* padding: 30px 30px; */
@@ -24,6 +24,7 @@
 
 .listCatTitle > h2 {
   font-weight: bold;
+  font-size: 20px;
 }
 
 .listAddNum {

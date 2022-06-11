@@ -20,7 +20,7 @@ export default class ListCat extends Component {
         list.nsid == address.newsalvations
     );
     const addressLength = address.length;
-    console.log("nownownow", addressLength);
+    // console.log("nownownow", addressLength);
     return (
       <div className="listCatContainer">
         <div className="listCat">
