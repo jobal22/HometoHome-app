@@ -1,6 +1,6 @@
 import React, { useCallback, useState, useContext, Component } from "react";
 import HometoHomeContext from "../Context/HometoHomeContext";
-import { PieChart, Pie, Cell } from "recharts";
+import { PieChart, Pie, Cell, Tooltip } from "recharts";
 import { findList } from "../address-helpers.js";
 import "./Example.css";
 
@@ -71,10 +71,10 @@ export default class Example extends Component {
     const FUNB = newBeliever.length;
     // console.log("ollie", UA, FUNG, FUHG, FUNB);
     const data = [
-      { name: "Group A", value: UA },
-      { name: "Group B", value: FUNG },
-      { name: "Group C", value: FUHG },
-      { name: "Group D", value: FUNB },
+      { name: "Unengaged", value: UA },
+      { name: "Follow-Up: Need Gospel", value: FUNG },
+      { name: "Follow-Up: Heard Gospel", value: FUHG },
+      { name: "Follow-Up: New Believers", value: FUNB },
     ];
     return (
       <PieChart width={300} height={300} className="pieChart">
@@ -96,6 +96,7 @@ export default class Example extends Component {
             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
           ))}
         </Pie>
+        <Tooltip />
       </PieChart>
     );
   }
