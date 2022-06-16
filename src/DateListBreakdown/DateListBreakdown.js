@@ -19,13 +19,14 @@ export default class DateListBreakdown extends Component {
     const pageId = this.props.match.params.listId;
     const listId = pageId[pageId.length - 1];
     const date = pageId.substring(0, pageId.length - 1);
+    const dateFormat = date.replace(/-/g, "/");
     const l = findList(lists, listId) || {};
     const list = findList(lists, listId) || {};
     const address = addresses.filter(
       (address) =>
         list.gpid == address.gospelpresentation &&
         list.nsid == address.newsalvations &&
-        date == address.created_at
+        dateFormat == address.created_at
     );
     const relevantAddresses = addresses.filter(
       (a) => a.gospelpresentation === "NA" && a.newsalvations === 0

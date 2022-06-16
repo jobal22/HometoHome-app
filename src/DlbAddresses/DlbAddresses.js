@@ -18,6 +18,7 @@ export default class DlbAddresses extends Component {
     const { addresses = [], lists = [] } = this.context;
     const pageId = this.props.match.params.addressId;
     const date = pageId.substring(0, pageId.indexOf("&"));
+    const dateFormat = date.replace(/-/g, "/");
     const endString = pageId.substring(pageId.indexOf("&") + 1);
     const teamId = endString.substring(0, endString.indexOf("_"));
     const listId = endString.substring(endString.indexOf("_") + 1);
@@ -25,7 +26,7 @@ export default class DlbAddresses extends Component {
     const address = addresses.filter(
       (address) =>
         teamId == address.team &&
-        date == address.created_at &&
+        dateFormat == address.created_at &&
         list.gpid == address.gospelpresentation &&
         list.nsid == address.newsalvations
     );

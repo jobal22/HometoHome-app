@@ -23,7 +23,7 @@ export default class ListByDate extends Component {
         add.created_at == address.created_at
     );
     const addressLength = address.length;
-    console.log("fabc", addressLength);
+    // console.log("fabc", date);
 
     return (
       <div className="listCatContainer1">

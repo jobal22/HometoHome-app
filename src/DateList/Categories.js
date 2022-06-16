@@ -13,16 +13,17 @@ export default class ListCat extends Component {
     const props = this.props;
     const listId = props.id;
     const date = props.date;
+    const dateFormat = date.replace(/-/g, "/");
     const { lists = [], addresses = [] } = this.context;
     const list = findList(lists, listId) || {};
     const address = addresses.filter(
       (address) =>
         list.gpid == address.gospelpresentation &&
         list.nsid == address.newsalvations &&
-        date === address.created_at
+        dateFormat === address.created_at
     );
     const addressLength = address.length;
-    console.log("nownownow", date);
+    // console.log("nownownow", dateFormat);
     return (
       <div className="listCatContainer">
         <div className="listCat">

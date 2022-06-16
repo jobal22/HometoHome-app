@@ -104,8 +104,7 @@ export default class ListsForUsers extends Component {
                     to={`/main/address-submission/${a.id}`}
                   >
                     <h3 className="addrSecLinkH3">
-                      {a.number} {a.street} Apt {a.apt} {a.city} {a.state}{" "}
-                      {a.zip}
+                      {a.number} {a.street} {a.apt} {a.city} {a.state} {a.zip}
                     </h3>
                   </Link>
                 </li>

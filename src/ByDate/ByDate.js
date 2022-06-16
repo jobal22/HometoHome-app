@@ -20,6 +20,8 @@ export default class ByDate extends Component {
       (address) => add.created_at == address.created_at
     );
     const totalAmount = address.length;
+    const dateFormat = date.replace(/\//g, "-");
+    // console.log("laura", date);
     return (
       <div className="listCatContainer">
         <div className="listCat1">
@@ -51,7 +53,10 @@ export default class ByDate extends Component {
               </div>
               <div className="listCat__buttonCat1">
                 {/* <button className="listCat__button" type="submit"> */}
-                <Link className="listCatLink1" to={`/admin/listCat/${date}`}>
+                <Link
+                  className="listCatLink1"
+                  to={`/admin/listCat/${dateFormat}`}
+                >
                   <p>View Address List</p>
                 </Link>
                 {/* </button> */}
