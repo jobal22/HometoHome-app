@@ -42,6 +42,19 @@
   padding: 10px 0 0 0;
 }
 
+.statTitle {
+  text-align: center;
+  margin: 0 auto 20px auto;
+  border-bottom: 1px solid #2c466c;
+  width: 150px;
+}
+
+.statTitle > h2 {
+  font-size: 20px;
+  color: #2c466c;
+  font-weight: bold;  
+}
+
 @media screen and (min-width: 1230px) {
   .adminPage {
     padding-top: 170px;

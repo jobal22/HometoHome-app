@@ -79,6 +79,9 @@ export default class Administration extends Component {
               </div>
             </div>
           </div>
+          <div className="statTitle">
+            <h2>Stats By Date</h2>
+          </div>
           {order.map((a) => (
             <ByDate date={a} />
           ))}
