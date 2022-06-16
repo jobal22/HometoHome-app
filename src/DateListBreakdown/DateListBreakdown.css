@@ -1,0 +1,73 @@
+.adminPage2 {
+  margin-top: 30px;
+  min-height: 240px;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 12px 30px 0 #eee;
+  border-radius: 10px;
+}
+
+.listCardOrderList {
+  clear: both;
+  list-style: none;
+  padding-left: 5%;
+}
+
+.listCardOrderList li {
+  margin: 2em 0;
+  position: relative;
+  counter-increment: inst;
+}
+
+.listCardOrderList li::before {
+  content: counter(inst);
+  background: #0e2c3b;
+  color: #fff;
+  font-weight: 700;
+  font-style: italic;
+  /* text-shadow: 1px 1px rgba(255, 150, 0, 0.5); */
+  border-radius: 0 0.675em 0.675em 0;
+  font-size: 1.5em;
+  text-align: center;
+  padding-top: 0;
+  padding-left: 0;
+  left: -5%;
+  top: .5em;
+  height: 1.5em;
+  width: 1.75em;
+  position: absolute;
+  transition: all 0.2s ease-in-out;
+  z-index: -1;
+}
+
+.listCardLink {
+  text-decoration: none;
+}
+
+.listCardLinkContent {
+  /* font-family: 'Roboto', sans-serif; */
+  font-size: 15px;
+  padding-left: 15%;
+  padding-right: 15%;
+  text-decoration: none;
+  color: #0e2c3b;
+}
+
+
+/* @media screen and (min-width: 1230px) {
+    .adminPage2 {
+      padding-top: 170px;
+      padding-bottom: 120px;
+      display: flex;
+      width: fit-content;
+      margin: auto;
+    }
+  
+    .adminList{
+      margin-left: 10px;
+      margin-right: 10px;
+      position: relative;
+    }
+  } */

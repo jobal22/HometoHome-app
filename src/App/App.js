@@ -10,15 +10,21 @@ import Addresses from "../Addresses/Addresses.js";
 import AddAddress from "../AddAddress/AddAddress.js";
 import AdminAddAddress from "../AdminAddAddress/AdminAddAddress.js";
 import AddressSubmission from "../AddressSubmission/AddressSubmission.js";
+import AdministrationListAddresses from "../AdministrationListAddresses/AdministrationListAddresses";
+import DateList from "../DateList/DateList";
 import Users from "../Users/Users.js";
 import Help from "../Help/Help.js";
 import ListsForUsers from "../ListsForUsers/ListsForUsers.js";
 import config from "../config";
 import LandingPage from "../LandingPage/LandingPage.js";
+import ListCat from "../ListCat/ListCat";
 import LoadingSpinner from "../loadingSpinner/loadingSpinner.js";
 import logo from "../Img/hometohome-Logo-3.png";
 import HM from "../HM/HM.js";
 import "./App.css";
+import List from "../Lists/Lists";
+import DateListBreakdown from "../DateListBreakdown/DateListBreakdown";
+import DlbAddresses from "../DlbAddresses/DlbAddresses";
 
 export default class App extends Component {
   state = {
@@ -98,6 +104,15 @@ export default class App extends Component {
           path="/adminList/:adminListId"
           component={AdministrationList}
         />
+        <Route exact path="/date/:listId" component={DateListBreakdown} />
+        <Route
+          exact
+          path="/adm/:addressId"
+          component={AdministrationListAddresses}
+        />
+        <Route exact path="/dlb/:addressId" component={DlbAddresses} />
+        <Route exact path="/admin/listCat" component={ListCat} />
+        <Route exact path="/admin/listCat/:dateId" component={DateList} />
         <Route exact path="/users" component={Users} />
         <Route
           path="/main/users/address/:addressId"
@@ -128,7 +143,7 @@ export default class App extends Component {
       deleteAddress: this.handleDeleteAddress,
     };
     const { loading } = this.state;
-    console.log("here", contextValue);
+    // console.log("here", contextValue);
     return (
       <BrowserRouter>
         <div className="grid-container">

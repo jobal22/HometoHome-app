@@ -2,6 +2,46 @@
   padding-top: 30px;
 }
 
+.listAddNum1 {
+  text-align: left;
+  font-size: 15px;
+  padding: 20px 18px 5px 18px;
+}
+
+.listCat1 {
+  text-align: left;
+  min-height: 240px;
+  max-width: 260px;
+  margin-left: auto;
+  margin-right: auto;
+  /* padding: 30px 30px; */
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 12px 30px 0 #eee;
+  border-radius: 10px;
+  /* font-family: 'Baloo Chettan 2', cursive; */
+  margin-bottom: 50px;
+}
+
+.listCat__buttonCat1 {
+  text-align: center;
+  /* margin-bottom: 30px; */
+  margin-top: 20px;
+  border-top: 1px solid #2c466c;
+}
+
+.listCatLink1 {
+  text-decoration: none;
+  /* font-family: 'Roboto', sans-serif; */
+  font-weight: bold;
+  font-size: 15px;
+  color: #2c466c;
+  /* margin: 10px 0; */
+}
+
+.listCatLink1>p {
+  padding: 10px 0 0 0;
+}
+
 @media screen and (min-width: 1230px) {
   .adminPage {
     padding-top: 170px;

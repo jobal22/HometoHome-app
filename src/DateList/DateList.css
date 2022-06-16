@@ -1,0 +1,74 @@
+.listCat {
+  text-align: left;
+  min-height: 240px;
+  max-width: 250px;
+  margin-left: auto;
+  margin-right: auto;
+  /* padding: 30px 30px; */
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 12px 30px 0 #eee;
+  border-radius: 10px;
+  /* font-family: 'Baloo Chettan 2', cursive; */
+  margin-bottom: 50px;
+}
+
+.listCatTitle {
+  text-align: center;
+  text-decoration: none;
+  color: #2c466c;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background-color: #aec1d7;
+  padding: 15px 0 10px 0;
+}
+
+.listCatTitle>h2 {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.listAddNum {
+  text-align: center;
+  font-size: 40px;
+  padding: 30px 0;
+}
+
+.listCat__buttonCat {
+  text-align: center;
+  /* margin-bottom: 30px; */
+  border-top: 1px solid #2c466c;
+}
+
+/* .listCat__button {
+  color: #2c466c;
+  border: none;
+  background-color: none;
+} */
+
+.listCatLink {
+  text-decoration: none;
+  /* font-family: 'Roboto', sans-serif; */
+  font-weight: bold;
+  font-size: 15px;
+  color: #2c466c;
+  /* margin: 10px 0; */
+}
+
+.listCatLink>p {
+  padding: 10px 0;
+}
+
+/* @media screen and (max-width: 425px) {
+  .list {
+    max-width: 325px;
+  }
+}
+
+
+@media screen and (min-width: 1230px) {
+  .list {
+    width: 370px;
+    border: 1px solid #0e2c3b;
+    box-shadow: none;
+  }
+} */
