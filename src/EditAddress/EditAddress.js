@@ -59,7 +59,6 @@ export default class EditAddress extends Component {
   };
 
   handleChangeGospelPresentation = (e) => {
-    // console.log(e.target.id, 'gospelLabel')
     this.setState({ gospelpresentation: e.target.id });
   };
 
@@ -69,7 +68,6 @@ export default class EditAddress extends Component {
 
   handleChangeNotes = (e) => {
     this.setState({ notes: e.target.value });
-    console.log("look", e.target.value);
   };
 
   handleSubmit = (e, address) => {
@@ -108,7 +106,6 @@ export default class EditAddress extends Component {
         return res.ok;
       })
       .then(() => {
-        console.log("JOBAL", this.props);
         this.context.updateAddress(newAddress);
         Swal.fire("Congrats!", "Address updated", "success").then(() => {
           this.props.history.push("/main/admin");
@@ -116,7 +113,6 @@ export default class EditAddress extends Component {
       })
       .catch((error) => {
         Swal.fire("Oops!", "Address failed", "error");
-        console.error(error);
         this.setState({ error });
       });
   };
