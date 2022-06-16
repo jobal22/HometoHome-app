@@ -35,12 +35,12 @@ export default class AddressSubmission extends Component {
     city: "",
     state: "",
     zip: "",
-    name: "N/A",
-    email: "N/A",
-    gospelpresentation: "N/A",
+    name: "NA",
+    email: "NA",
+    gospelpresentation: "NA",
     newsalvations: 0,
-    notes: "N/A",
-    team_leader: "N/A",
+    notes: "NA",
+    team_leader: "NA",
     created_at: dateString,
   };
 
@@ -62,11 +62,11 @@ export default class AddressSubmission extends Component {
 
   handleChangeNotes = (e) => {
     this.setState({ notes: e.target.value });
+    console.log("heynow", e.target.value);
   };
 
   handleChangeTeamLeader = (e) => {
     this.setState({ team_leader: e.target.value });
-    console.log("heynow", e.target.value);
   };
   // handleChangeCreatedAt = (e) => {
   //   this.setState({ created_at: dateString });
@@ -123,7 +123,7 @@ export default class AddressSubmission extends Component {
     const { addressId } = this.props.match.params;
     const address = findAddress(addresses, addressId) || {};
     const { salvation, notes } = this.state;
-    console.log("eric", this.state);
+    // console.log("eric", this.state);
     return (
       <div className="SubmissionAddress">
         <GHM />
@@ -154,16 +154,13 @@ export default class AddressSubmission extends Component {
               />
             </div>
             <div className="submissionFormInfo">
-              <label htmlFor="name">
-                Name: <Required />{" "}
-              </label>
+              <label htmlFor="name">Name:</label>
               <input
                 className="textInfo"
                 type="text"
                 name="name"
                 id="name"
                 placeholder="Brad Tyler"
-                required
                 onChange={this.handleChangeName}
               />
             </div>
@@ -218,10 +215,12 @@ export default class AddressSubmission extends Component {
               <label htmlFor="notes">Notes:</label> {""}
               <textarea
                 className="notesInfo"
+                type="text"
                 name="notes"
                 id="notes"
-                value={notes}
-                onChange={() => this.handleChangeNotes}
+                placeholder="Enter Notes Here"
+                // value={notes}
+                onChange={this.handleChangeNotes}
               />
             </div>
             <div className="AddressSubmit__buttons">
