@@ -24,8 +24,17 @@
     right: 0;
     z-index: 10;
     min-width: 373px;
-
   }
+
+  /* .navLink {
+    display: table;
+    clear: both;
+  } */
+
+  /* .nll {
+    color: #2c466c;
+    float: left;
+  } */
 
 /* 
   .App__footer {
@@ -47,6 +56,24 @@
     padding-top: 6px;
     display: inline-block; 
     text-align: center;
+  }
+
+  /* .logoText {
+    width: 200px;
+    position: absolute;
+    left: 54%;
+    transform: translate(-50%);
+    padding-top: 18px;
+    display: inline-block;
+    text-align: center;
+    color: #2c466c;
+    font-size: 20px;
+    font-weight: 600;
+    font-family: Helvetica;
+  } */
+
+  footer {
+    background-color: #2c466c;
   }
 
   /* @media screen and (min-width: 1230px) {
