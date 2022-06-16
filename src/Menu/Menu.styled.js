@@ -1,47 +1,48 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const StyledMenu = styled.nav`
-@media screen and (max-width: 1229px) {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: #0e2c3b;
-  transform: ${({ open }) => open ? 'translateX(-100)' : 'translateX(100%)'};
-  height: 380px;
-  text-align: center;
-  padding: 10px;
-  padding-top: 45px;
-  position: absolute;
-  top: 0;
-  right: 0;
-  border-radius: 10px;
-  transition: transform 0.3s ease-in-out;
-  width: 169.4px;
+  @media screen and (max-width: 1229px) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #2c466c;
+    transform: ${({ open }) =>
+      open ? "translateX(-100)" : "translateX(100%)"};
+    height: 300px;
+    text-align: center;
+    padding: 10px;
+    padding-top: 45px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+    width: 169.4px;
 
-  a {
-    font-size: 2rem;
-    text-transform: uppercase;
-    padding: 15px;
-    font-weight: bold;
-    letter-spacing: 0.5rem;
-    color: white;
-    text-decoration: none;
-    transition: color 0.3s linear;
-    :focus {
-      outline: none !important;
-    }
-    &:hover {
-      color: #bfb391;
+    a {
+      font-size: 2rem;
+      text-transform: uppercase;
+      padding: 15px;
+      font-weight: bold;
+      letter-spacing: 0.5rem;
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s linear;
+      :focus {
+        outline: none !important;
+      }
+      &:hover {
+        color: #bfb391;
+      }
     }
   }
-}
   @media screen and (min-width: 1230px) {
     display: flex;
     justify-content: center;
     text-align: right;
     padding: 10px;
-    padding-right: 5%;
-    padding-top: 33px;
+    padding-right: 15%;
+    padding-top: 10px;
     position: absolute;
     top: 0;
     right: 60px;
@@ -54,7 +55,7 @@ export const StyledMenu = styled.nav`
       padding: 15px;
       font-weight: bold;
       letter-spacing: 0.5rem;
-      color: black;
+      color: #2c466c;
       text-decoration: none;
       transition: color 0.3s linear;
       :focus {
@@ -66,5 +67,4 @@ export const StyledMenu = styled.nav`
       }
     }
   }
-
 `;

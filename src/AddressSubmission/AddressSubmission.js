@@ -11,11 +11,16 @@ const Required = () => <span className="AddressSubmit__required">*</span>;
 // Date
 var currentDate = new Date();
 const currentDayOfMonth = currentDate.getDate();
-const currentMonth = currentDate.getMonth();
-const currentYear = currentDate.getFullYear();
-const dateString =
-  currentMonth + 1 + "-" + currentDayOfMonth + "-" + currentYear;
+// const currentMonth = currentDate.getMonth();
+// const currentYear = currentDate.getFullYear();
+// const dateString =
+//   currentMonth + 1 + "-" + currentDayOfMonth + "-" + currentYear;
 
+const dateString = new Intl.DateTimeFormat("en-US", {
+  month: "2-digit",
+  day: "2-digit",
+  year: "numeric",
+}).format(currentDate);
 export default class AddressSubmission extends Component {
   static propTypes = {
     match: PropTypes.shape({

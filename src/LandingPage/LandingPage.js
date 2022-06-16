@@ -11,13 +11,13 @@ export class LandingPage extends Component {
         </div>
         <section className="lpInfo">
           <p>
-            "Home to Home" helps you to better coordinator your neighborhood
+            "FABC Share" helps you to better coordinator your neighborhood
             evangelism and outreach strategies and manage the contact
             information from each visit.
           </p>
           <p>
-            "Home to Home" is divided into two sections: 1) Administration and
-            2) Users. The Administration section allows admin users to see the
+            "FABC Share" is divided into two sections: 1) Administration and 2)
+            Users. The Administration section allows admin users to see the
             progress of addresses move through Lists based on the interaction
             with residents.
           </p>
@@ -29,7 +29,7 @@ export class LandingPage extends Component {
         </section>
         <div className="Landing__link">
           <Link className="landToHome" to="/users">
-            Come On In!
+            Make Disciples
           </Link>
         </div>
       </div>

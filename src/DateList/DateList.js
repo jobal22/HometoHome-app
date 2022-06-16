@@ -20,7 +20,6 @@ export default class DateList extends Component {
     const { lists = [], addresses = [] } = this.context;
     const props = this.props;
     const dateId = props.match.params.dateId;
-    console.log("rrr", dateId);
     return (
       <div className="Administration">
         <div className="adminPage1">

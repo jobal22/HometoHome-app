@@ -4,9 +4,9 @@ export const StyledMenu = styled.nav`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #0e2c3b;
+  background: #2c466c;
   transform: ${({ open }) => (open ? "translateX(-100)" : "translateX(-100%)")};
-  height: 650px;
+  height: 500px;
   text-align: left;
   padding-top: 35px;
   padding-bottom: 5px;
@@ -46,8 +46,8 @@ export const StyledMenu = styled.nav`
   }
 
   .dropdown {
-    margin-top: 30px;
-    margin-bottom: 40px;
+    margin-top: 15px;
+    margin-bottom: 10px;
     border-radius: 7px;
   }
 

@@ -20,21 +20,24 @@ export default class Administration extends Component {
     const { addresses = [], lists = [] } = this.context;
     const addressNarrow = addresses.filter((a) => a.created_at != null);
     const addressDate = addressNarrow.map((a) => a.created_at);
-    var uniq = addressDate
-      .map((ad) => {
-        return { count: 1, ad: ad };
-      })
-      .reduce((a, b) => {
-        a[b.ad] = (a[b.ad] || 0) + b.count;
-        return a;
-      }, {});
+    // var uniq = addressDate
+    //   .map((ad) => {
+    //     return { count: 1, ad: ad };
+    //   })
+    //   .reduce((a, b) => {
+    //     a[b.ad] = (a[b.ad] || 0) + b.count;
+    //     return a;
+    //   }, []);
     var uniqueChars = addressDate.filter((element, index) => {
       return addressDate.indexOf(element) === index;
     });
     var sorted = uniqueChars.sort(function (a, b) {
       return new Date(b) - new Date(a);
     });
+    const sort = uniqueChars.sort();
+    const order = sort.reverse();
     const addressTotal = addresses.length;
+    console.log("fabc", order);
     return (
       <div className="Administration">
         <div className="adminPage1">
@@ -76,7 +79,7 @@ export default class Administration extends Component {
               </div>
             </div>
           </div>
-          {sorted.map((a) => (
+          {order.map((a) => (
             <ByDate date={a} />
           ))}
         </div>

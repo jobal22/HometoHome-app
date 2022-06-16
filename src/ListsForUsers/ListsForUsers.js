@@ -80,24 +80,10 @@ export default class ListsForUsers extends Component {
       (address) =>
         address.team == addressId && address.gospelpresentation == "NA"
     );
-    // console.log("danny", address);
-    // const address = addresses.filter(
-    //   (address) =>
-    //     list.gpid == address.gospelpresentation &&
-    //     list.nsid == address.newsalvations
-    // );
-    // const addressCount = addresses.filter(
-    //   (address) =>
-    //     list.gpid == address.gospelpresentation &&
-    //     list.nsid == address.newsalvations
-    // ).length;
     return (
       <div className="listsTeams">
         <section>
-          <h3 className="listTitle">
-            {/* {list.name} ({addressCount}) */}
-            Team {addressId}
-          </h3>
+          <h3 className="listTitle">Team {addressId}</h3>
           <section>
             <div className="gbButton">
               <button
