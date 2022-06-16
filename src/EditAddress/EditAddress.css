@@ -54,6 +54,10 @@
     margin-left: 20px;
     margin-right: 10px;
 }
+.notesInfo {
+  width: 245px;
+  margin-left: 15px;
+}
 
 @media screen and (max-width: 425px) {
     .EditAddress {
