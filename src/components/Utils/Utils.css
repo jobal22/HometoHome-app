@@ -1,0 +1,68 @@
+.Hyph {
+  margin-right: 5px;
+  margin-left: 5px;
+}
+
+.Input,
+.Textarea {
+  border: 1px solid #ddd;
+  display: block;
+  font-size: 1.1em;
+  /* margin-bottom: 10px; */
+  padding: 10px;
+  text-align: left;
+  width: 350px;
+  border-radius: 4px;
+  margin: 0 auto 10px auto;
+}
+
+.Input::placeholder,
+.Textarea::placeholder {
+  color: #ccc;
+}
+
+.Textarea {
+  resize: vertical;
+}
+
+.Button {
+  /* order: 1px solid #aaa; */
+  border: none;
+  background-color: #eeede9;
+  font-family: Open Sans;
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 5px;
+  color: black;
+  /* font-weight: bold; */
+}
+
+.Required {
+  color: #CA1551;
+  font-family: Arial;
+  font-weight: bold;
+}
+
+.Section {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.Section--list {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+@media screen and (max-width: 500px) {
+  .Input,
+    .Textarea {
+      border: 1px solid #ddd;
+      display: block;
+      font-size: 1.1em;
+      margin-bottom: 10px;
+      padding: 10px;
+      text-align: left;
+      width: 100%;
+      border-radius: 4px;
+    }
+}

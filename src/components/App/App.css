@@ -1,0 +1,29 @@
+.App__nav {
+  padding-top: 1px;
+  padding-bottom: 80px;
+  background-color: #eeede9;
+  font-family: Open Sans;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  min-width: 373px;
+}
+
+  .logo {
+    width: 50px;
+    position: absolute; 
+    left: 50%;
+    transform: translate(-50%);
+    padding-top: 6px;
+    display: inline-block; 
+    text-align: center;
+  }
+
+
+  footer {
+    background-color: #2c466c;
+  }
+
+ 
