@@ -27,6 +27,7 @@ import Header from "../Header/Header";
 import AuthApiService from "../../services/auth-api-service";
 import TokenService from "../../services/token-service";
 import PrivateRoute from "../Utils/PrivateRoute";
+import AdminOnlyRoute from "../Utils/AdminOnlyRoute";
 import PublicOnlyRoute from "../Utils/PublicOnlyRoute";
 import LoginPage from "../../routes/LoginPage/LoginPage";
 import NotFoundPage from "../../routes/NotFoundPage/NotFoundPage";
@@ -157,25 +158,25 @@ export default class App extends Component {
       <>
         <Route exact path="/" component={LandingPage} />
         {/* <Route exact path="/main" component={HomePage} /> */}
-        <PrivateRoute exact path="/admin" component={Administration} />
-        <PrivateRoute
+        <AdminOnlyRoute exact path="/admin" component={Administration} />
+        <AdminOnlyRoute
           exact
           path="/adminList/:adminListId"
           component={AdministrationList}
         />
-        <PrivateRoute
+        <AdminOnlyRoute
           exact
           path="/date/:listId"
           component={DateListBreakdown}
         />
-        <PrivateRoute
+        <AdminOnlyRoute
           exact
           path="/adm/:addressId"
           component={AdministrationListAddresses}
         />
-        <PrivateRoute exact path="/dlb/:addressId" component={DlbAddresses} />
-        <PrivateRoute exact path="/admin/listCat" component={ListCat} />
-        <PrivateRoute
+        <AdminOnlyRoute exact path="/dlb/:addressId" component={DlbAddresses} />
+        <AdminOnlyRoute exact path="/admin/listCat" component={ListCat} />
+        <AdminOnlyRoute
           exact
           path="/admin/listCat/:dateId"
           component={DateList}
@@ -185,14 +186,17 @@ export default class App extends Component {
           path="/main/users/address/:addressId"
           component={ListsForUsers}
         />
-        <PrivateRoute path="/main/address/:addressId" component={Addresses} />
+        <AdminOnlyRoute path="/main/address/:addressId" component={Addresses} />
         <PrivateRoute
           path="/main/address-submission/:addressId"
           component={AddressSubmission}
         />
         <PrivateRoute path="/add-address" component={AddAddress} />
-        <PrivateRoute path="/admin-add-address" component={AdminAddAddress} />
-        <PrivateRoute path="/edit-address/:addressId" component={EditAddress} />
+        <AdminOnlyRoute path="/admin-add-address" component={AdminAddAddress} />
+        <AdminOnlyRoute
+          path="/edit-address/:addressId"
+          component={EditAddress}
+        />
         <Route path="/help" component={Help} />
         <PublicOnlyRoute path={"/login"} component={LoginPage} />
         {/* <Route component={NotFoundPage} /> */}
@@ -204,9 +208,9 @@ export default class App extends Component {
     const contextValue = {
       addresses: this.state.addresses,
       lists: this.state.lists,
-      addTeam: this.handleAddTeam,
-      newTeam: this.state.newTeam,
-      updateNewTeamName: this.updateNewTeamName,
+      // addTeam: this.handleAddTeam,
+      // newTeam: this.state.newTeam,
+      // updateNewTeamName: this.updateNewTeamName,
       updateAddress: this.updateAddress,
       handleAddAddress: this.handleAddAddress,
       deleteAddress: this.handleDeleteAddress,

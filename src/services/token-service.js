@@ -8,8 +8,14 @@ const TokenService = {
   saveAuthToken(token) {
     window.sessionStorage.setItem(config.TOKEN_KEY, token);
   },
+  saveRole(role) {
+    window.sessionStorage.setItem(config.ROLE, role);
+  },
   getAuthToken() {
     return window.sessionStorage.getItem(config.TOKEN_KEY);
+  },
+  getRole() {
+    return window.sessionStorage.getItem(config.ROLE);
   },
   clearAuthToken() {
     console.info("clearing the auth token");

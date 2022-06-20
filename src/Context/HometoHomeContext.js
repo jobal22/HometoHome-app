@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 export default React.createContext({
   addresses: [],
@@ -7,4 +7,5 @@ export default React.createContext({
   addAddress: () => {},
   updateAddress: () => {},
   deleteAddress: () => {},
+  role: [],
 });

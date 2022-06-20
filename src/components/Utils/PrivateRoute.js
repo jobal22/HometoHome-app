@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { Route, Redirect } from "react-router-dom";
+import HometoHomeContext from "../../Context/HometoHomeContext";
 import TokenService from "../../services/token-service";
 
 export default function PrivateRoute({ component, ...props }) {
   const Component = component;
+  // const contextType = HometoHomeContext;
+  console.log("herer", TokenService.getRole());
   return (
     <Route
       {...props}

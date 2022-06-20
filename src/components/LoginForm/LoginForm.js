@@ -1,6 +1,9 @@
 import React, { Component } from "react";
+import HometoHomeContext from "../../Context/HometoHomeContext";
 import AuthApiService from "../../services/auth-api-service";
 import { Button, Input } from "../Utils/Utils";
+import PrivateRoute from "../Utils/PrivateRoute";
+import AdminOnlyRoute from "../Utils/AdminOnlyRoute";
 import "./LoginForm.css";
 
 export default class LoginForm extends Component {
@@ -8,7 +11,9 @@ export default class LoginForm extends Component {
     onLoginSuccess: () => {},
   };
 
-  state = { error: null };
+  state = { error: null, role: "" };
+
+  static contextType = HometoHomeContext;
 
   handleSubmitJwtAuth = (ev) => {
     ev.preventDefault();
@@ -22,6 +27,10 @@ export default class LoginForm extends Component {
       .then((res) => {
         username.value = "";
         password.value = "";
+        const role = this.setState({ role: res.role });
+        <PrivateRoute role={this.state.role} />;
+        <AdminOnlyRoute role={this.state.role} />;
+        // console.log("rjobal", this.state.role);
         this.props.onLoginSuccess();
       })
       .catch((res) => {
@@ -31,6 +40,7 @@ export default class LoginForm extends Component {
 
   render() {
     const { error } = this.state;
+    // console.log("syoyoy", this.state);
     return (
       <form className="LoginForm" onSubmit={this.handleSubmitJwtAuth}>
         <div role="alert">{error && <p className="red">{error}</p>}</div>
