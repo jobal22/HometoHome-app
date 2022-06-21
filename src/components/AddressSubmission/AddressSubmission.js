@@ -47,6 +47,7 @@ export default class AddressSubmission extends Component {
     notes: "NA",
     team_leader: "NA",
     created_at: dateString,
+    prayer: "",
   };
 
   handleChangeName = (e) => {
@@ -73,10 +74,9 @@ export default class AddressSubmission extends Component {
   handleChangeTeamLeader = (e) => {
     this.setState({ team_leader: e.target.value });
   };
-  // handleChangeCreatedAt = (e) => {
-  //   this.setState({ created_at: dateString });
-  //   console.log("JOBAL", dateString);
-  // };
+  handleChangePrayer = (e) => {
+    this.setState({ prayer: e.target.value });
+  };
 
   handleSubmit = (e, address) => {
     e.preventDefault();
@@ -89,6 +89,7 @@ export default class AddressSubmission extends Component {
       notes,
       team_leader,
       created_at,
+      prayer,
     } = this.state;
     const newAddress = {
       ...address,
@@ -99,6 +100,7 @@ export default class AddressSubmission extends Component {
       notes,
       team_leader,
       created_at,
+      prayer,
     };
     fetch(config.API_ENDPOINT + `/api/addresses/${addressId}`, {
       method: "PATCH",
@@ -189,6 +191,7 @@ export default class AddressSubmission extends Component {
                   type="radio"
                   name="gospel"
                   id="yes"
+                  required
                   onChange={this.handleChangeGospelPresentation}
                 />{" "}
                 Yes{" "}
@@ -214,6 +217,17 @@ export default class AddressSubmission extends Component {
                 required
                 value={salvation}
                 onChange={this.handleChangeNewSalvations}
+              />
+            </div>
+            <div className="submissionFormInfo">
+              <label htmlFor="prayer">Prayer Request:</label> {""}
+              <textarea
+                className="prayerInfo"
+                type="text"
+                name="prayer"
+                id="prayer"
+                placeholder="Enter Prayer Request"
+                onChange={this.handleChangePrayer}
               />
             </div>
             <div className="submissionFormInfo">

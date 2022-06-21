@@ -1,0 +1,9 @@
+.prayerName {
+  float: left;
+  margin-right: 10px;
+}
+
+.prayerInst {
+  text-align: center;
+  font-size: 12px;
+}

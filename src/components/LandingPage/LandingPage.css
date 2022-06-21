@@ -39,6 +39,11 @@
     border-radius: 7px;
   }
 
+    .landToHome:hover {
+      text-decoration: none;
+      color: white;
+    }
+
   @media screen and (max-width: 425px) {
     .lpInfo {
       max-width: 300px;
@@ -64,19 +69,5 @@
       background-color: white;
       text-decoration: none;
     }
-  
-    .landToHome {
-      background-color: #bfb391;
-      color: white;
-      font-family: 'Roboto', sans-serif;
-      font-weight: bold;
-      text-decoration: none;
-      padding: 5px;
-      border-radius: 7px;
-    }
 
-    .landToHome:hover {
-      text-decoration: none;
-      color: white;
-    }
   }

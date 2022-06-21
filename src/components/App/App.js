@@ -32,6 +32,7 @@ import PublicOnlyRoute from "../Utils/PublicOnlyRoute";
 import LoginPage from "../../routes/LoginPage/LoginPage";
 import NotFoundPage from "../../routes/NotFoundPage/NotFoundPage";
 import IdleService from "../../services/idle-service";
+import Prayer from "../Prayer/Prayer";
 
 import "./App.css";
 
@@ -197,6 +198,7 @@ export default class App extends Component {
           path="/edit-address/:addressId"
           component={EditAddress}
         />
+        <PrivateRoute path="/prayer" component={Prayer} />
         <Route path="/help" component={Help} />
         <PublicOnlyRoute path={"/login"} component={LoginPage} />
         {/* <Route component={NotFoundPage} /> */}

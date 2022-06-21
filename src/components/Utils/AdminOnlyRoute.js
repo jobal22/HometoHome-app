@@ -5,8 +5,6 @@ import TokenService from "../../services/token-service";
 
 export default function AdminOnlyRoute({ component, ...props }) {
   const Component = component;
-  // const contextType = HometoHomeContext;
-  console.log("herer", TokenService.getRole());
   return (
     <Route
       {...props}
