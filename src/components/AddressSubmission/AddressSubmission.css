@@ -35,6 +35,15 @@
 
 }
 
+.sTLink {
+  text-decoration: none;
+  color: black;
+}
+
+.sTLink:hover {
+  cursor: pointer;
+}
+
 .submissionFormInfo {
   text-align: left;
   margin-bottom: 10px;
