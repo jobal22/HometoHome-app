@@ -51,10 +51,12 @@ export default class Prayer extends Component {
             <div className="listAddNum1">
               <ol className="prayerList">
                 {address.map((p) => (
-                  <li className="prayerCon">
-                    <p className="prayerName">{p.team_leader}:</p>{" "}
+                  <div className="prayerCon">
+                    <p className="prayerName">
+                      <b>{p.team_leader}:</b>
+                    </p>{" "}
                     <p className="prayer"> {p.prayer}</p>
-                  </li>
+                  </div>
                 ))}
               </ol>
             </div>
