@@ -11,11 +11,17 @@ const TokenService = {
   saveRole(role) {
     window.sessionStorage.setItem(config.ROLE, role);
   },
+  saveAffiliation(affiliation) {
+    window.sessionStorage.setItem(config.AFFILIATION, affiliation);
+  },
   getAuthToken() {
     return window.sessionStorage.getItem(config.TOKEN_KEY);
   },
   getRole() {
     return window.sessionStorage.getItem(config.ROLE);
+  },
+  getAffiliation() {
+    return window.sessionStorage.getItem(config.AFFILIATION);
   },
   clearAuthToken() {
     console.info("clearing the auth token");
@@ -25,11 +31,18 @@ const TokenService = {
     console.info("clearing the role");
     window.sessionStorage.removeItem(config.ROLE);
   },
+  clearAffiliation() {
+    console.info("clearing the affiliation");
+    window.sessionStorage.removeItem(config.AFFILIATION);
+  },
   hasAuthToken() {
     return !!TokenService.getAuthToken();
   },
   hasRole() {
     return !!TokenService.getRole();
+  },
+  hasAffiliation() {
+    return !!TokenService.getAffiliation();
   },
   makeBasicAuthToken(userName, password) {
     return window.btoa(`${userName}:${password}`);

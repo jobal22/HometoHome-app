@@ -4,6 +4,7 @@ import HometoHomeContext from "../../Context/HometoHomeContext";
 import { findList } from "../../address-helpers.js";
 import AddressCard from "../AddressCard/AddressCard.js";
 import "./ListOverall.css";
+import TokenService from "../../services/token-service";
 import { number } from "prop-types";
 
 export default class ListOverall extends Component {
@@ -14,7 +15,10 @@ export default class ListOverall extends Component {
     const listId = props.id;
     const { lists = [], addresses = [] } = this.context;
     const list = findList(lists, listId) || {};
-    const address = addresses.filter(
+    const affiliation = addresses.filter(
+      (f) => f.affiliation === TokenService.getAffiliation()
+    );
+    const address = affiliation.filter(
       (address) =>
         list.gpid == address.gospelpresentation &&
         list.nsid == address.newsalvations

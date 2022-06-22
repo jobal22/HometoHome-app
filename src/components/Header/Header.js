@@ -9,6 +9,7 @@ class Header extends Component {
   handleLogoutClick = () => {
     TokenService.clearAuthToken();
     TokenService.clearRole();
+    TokenService.clearAffiliation();
     /* when logging out, clear the callbacks to the refresh api and idle auto logout */
     TokenService.clearCallbackBeforeExpiry();
     IdleService.unRegisterIdleResets();

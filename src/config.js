@@ -5,4 +5,5 @@ export default {
   API_KEY: process.env.REACT_APP_KEY,
   TOKEN_KEY: "FABCSHARE-client-auth-token",
   ROLE: "Role",
+  AFFILIATION: "Affiliation",
 };

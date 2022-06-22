@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import HometoHomeContext from "../../Context/HometoHomeContext";
 // import { countAddressesForList } from "./../address-helpers";
 import { findList } from "../../address-helpers.js";
+import TokenService from "../../services/token-service";
 import "./AdministrationList.css";
 
 export default class AdministrationList extends Component {
@@ -19,7 +20,10 @@ export default class AdministrationList extends Component {
     const listId = this.props.match.params.adminListId;
     const l = findList(lists, listId) || {};
     const list = findList(lists, listId) || {};
-    const address = addresses.filter(
+    const affiliation = addresses.filter(
+      (f) => f.affiliation === TokenService.getAffiliation()
+    );
+    const address = affiliation.filter(
       (address) =>
         list.gpid == address.gospelpresentation &&
         list.nsid == address.newsalvations

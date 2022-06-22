@@ -1,6 +1,7 @@
 import React, { useCallback, useState, useContext, Component } from "react";
 import HometoHomeContext from "../../Context/HometoHomeContext";
 import { PieChart, Pie, Cell, Tooltip } from "recharts";
+import TokenService from "../../services/token-service";
 // import { findList } from "../address-helpers.js";
 import "./Overall.css";
 
@@ -15,19 +16,22 @@ export default class Overall extends Component {
   static contextType = HometoHomeContext;
   render() {
     const { lists = [], addresses = [] } = this.context;
-    const unengaged = addresses.filter(
+    const affiliation = addresses.filter(
+      (f) => f.affiliation === TokenService.getAffiliation()
+    );
+    const unengaged = affiliation.filter(
       (address) =>
         address.gospelpresentation === "NA" && address.newsalvations === 0
     );
-    const needsGospel = addresses.filter(
+    const needsGospel = affiliation.filter(
       (address) =>
         address.gospelpresentation === "no" && address.newsalvations === 0
     );
-    const heardGospel = addresses.filter(
+    const heardGospel = affiliation.filter(
       (address) =>
         address.gospelpresentation === "yes" && address.newsalvations === 0
     );
-    const newBeliever = addresses.filter(
+    const newBeliever = affiliation.filter(
       (address) =>
         address.gospelpresentation === "yes" && address.newsalvations > 0
     );

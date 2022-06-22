@@ -34,6 +34,7 @@ const AuthApiService = {
         */
         TokenService.saveAuthToken(res.authToken);
         TokenService.saveRole(res.role);
+        TokenService.saveAffiliation(res.affiliation);
         IdleService.regiserIdleTimerResets();
         TokenService.queueCallbackBeforeExpiry(() => {
           AuthApiService.postRefreshToken();
@@ -59,6 +60,7 @@ const AuthApiService = {
         */
         TokenService.saveAuthToken(res.authToken);
         TokenService.saveRole(res.role);
+        TokenService.saveAffiliation(res.affiliation);
         TokenService.queueCallbackBeforeExpiry(() => {
           AuthApiService.postRefreshToken();
         });

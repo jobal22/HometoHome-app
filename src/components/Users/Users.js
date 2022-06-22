@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { Link } from "react-router-dom";
 import HometoHomeContext from "../../Context/HometoHomeContext";
+import TokenService from "../../services/token-service";
 import { countAddressesForList } from "../../address-helpers";
 import "./Users.css";
 
@@ -18,7 +19,11 @@ export default class Users extends Component {
     const relevantAddresses = addresses.filter(
       (a) => a.gospelpresentation === "NA" && a.newsalvations === 0
     );
-    const ads = relevantAddresses.map((a) => a.team);
+    const affiliation = relevantAddresses.filter(
+      (f) => f.affiliation === TokenService.getAffiliation()
+    );
+    // console.log("fabc", affiliation);
+    const ads = affiliation.map((a) => a.team);
     var uniq = ads
       .map((ad) => {
         return { count: 1, ad: ad };
@@ -47,28 +52,10 @@ export default class Users extends Component {
               key={address.id}
               to={`/main/users/address/${address}`}
             >
-              <h1 className="listLinkTx">Team {address}</h1>
+              <h1 className="listLinkTx"> {address}</h1>
             </Link>
           ))}
         </ol>
-        {/* <ul className="Users__list">
-          {lists.map((list) => (
-            <li key={list.id}>
-              <Link
-                className="UsersListLink"
-                key={list.id}
-                to={`/main/users/list/${list.id}`}
-              >
-                <h3>{list.name}</h3>
-              </Link>
-              <div className="ULNum">
-                <span className="UserAddressNumbers">
-                  ({countAddressesForList(addresses, list.gpid, list.nsid)})
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul> */}
       </div>
     );
   }

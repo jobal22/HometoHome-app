@@ -6,6 +6,7 @@ import ListOverall from "./../ListOverall/ListOverall";
 import ListCat from "./../ListCat/ListCat";
 import Overall from "./../Stats/Overall";
 import ByDate from "./../ByDate/ByDate";
+import TokenService from "../../services/token-service";
 import { findList } from "../../address-helpers.js";
 
 export default class Administration extends Component {
@@ -18,16 +19,11 @@ export default class Administration extends Component {
 
   render() {
     const { addresses = [], lists = [] } = this.context;
-    const addressNarrow = addresses.filter((a) => a.created_at != null);
+    const affiliation = addresses.filter(
+      (f) => f.affiliation === TokenService.getAffiliation()
+    );
+    const addressNarrow = affiliation.filter((a) => a.created_at != null);
     const addressDate = addressNarrow.map((a) => a.created_at);
-    // var uniq = addressDate
-    //   .map((ad) => {
-    //     return { count: 1, ad: ad };
-    //   })
-    //   .reduce((a, b) => {
-    //     a[b.ad] = (a[b.ad] || 0) + b.count;
-    //     return a;
-    //   }, []);
     var uniqueChars = addressDate.filter((element, index) => {
       return addressDate.indexOf(element) === index;
     });
@@ -36,8 +32,7 @@ export default class Administration extends Component {
     });
     const sort = uniqueChars.sort();
     const order = sort.reverse();
-    const addressTotal = addresses.length;
-    console.log("fabc", order);
+    const addressTotal = affiliation.length;
     return (
       <div className="Administration">
         <div className="adminPage1">

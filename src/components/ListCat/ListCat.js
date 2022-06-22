@@ -5,6 +5,7 @@ import Overall from "./../Stats/Overall";
 import Categories from "./Categories";
 import { findList } from "../../address-helpers.js";
 import AddressCard from "../AddressCard/AddressCard.js";
+import TokenService from "../../services/token-service";
 import "./ListCat.css";
 import { number } from "prop-types";
 
@@ -18,6 +19,9 @@ export default class ListCat extends Component {
 
   render() {
     const { lists = [], addresses = [] } = this.context;
+    const affiliation = addresses.filter(
+      (f) => f.affiliation === TokenService.getAffiliation()
+    );
     return (
       <div className="Administration">
         <div className="adminPage1">
@@ -30,7 +34,7 @@ export default class ListCat extends Component {
                 name={list.name}
                 gpid={list.gpid}
                 nsid={list.nsid}
-                addresses={addresses.filter(
+                addresses={affiliation.filter(
                   (address) =>
                     address.gospelpresentation === list.gpid &&
                     address.newsalvations === list.nsid
