@@ -20,7 +20,9 @@ export default class Users extends Component {
       (a) => a.gospelpresentation === "NA" && a.newsalvations === 0
     );
     const affiliation = relevantAddresses.filter(
-      (f) => f.affiliation === TokenService.getAffiliation()
+      (f) =>
+        f.affiliation === TokenService.getAffiliation() ||
+        TokenService.getAffiliation() === "NA"
     );
     // console.log("fabc", affiliation);
     const ads = affiliation.map((a) => a.team);
