@@ -20,7 +20,9 @@ export default class Administration extends Component {
   render() {
     const { addresses = [], lists = [] } = this.context;
     const affiliation = addresses.filter(
-      (f) => f.affiliation === TokenService.getAffiliation()
+      (f) =>
+        f.affiliation === TokenService.getAffiliation() ||
+        TokenService.getAffiliation() === "NA"
     );
     const addressNarrow = affiliation.filter((a) => a.created_at != null);
     const addressDate = addressNarrow.map((a) => a.created_at);

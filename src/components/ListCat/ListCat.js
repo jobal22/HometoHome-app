@@ -20,7 +20,9 @@ export default class ListCat extends Component {
   render() {
     const { lists = [], addresses = [] } = this.context;
     const affiliation = addresses.filter(
-      (f) => f.affiliation === TokenService.getAffiliation()
+      (f) =>
+        f.affiliation === TokenService.getAffiliation() ||
+        TokenService.getAffiliation() === "NA"
     );
     return (
       <div className="Administration">

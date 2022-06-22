@@ -17,7 +17,9 @@ export default class Overall extends Component {
   render() {
     const { lists = [], addresses = [] } = this.context;
     const affiliation = addresses.filter(
-      (f) => f.affiliation === TokenService.getAffiliation()
+      (f) =>
+        f.affiliation === TokenService.getAffiliation() ||
+        TokenService.getAffiliation() === "NA"
     );
     const unengaged = affiliation.filter(
       (address) =>

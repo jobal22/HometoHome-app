@@ -16,7 +16,9 @@ export default class Categories extends Component {
     const { lists = [], addresses = [] } = this.context;
     const list = findList(lists, listId) || {};
     const affiliation = addresses.filter(
-      (f) => f.affiliation === TokenService.getAffiliation()
+      (f) =>
+        f.affiliation === TokenService.getAffiliation() ||
+        TokenService.getAffiliation() === "NA"
     );
     const address = affiliation.filter(
       (address) =>
