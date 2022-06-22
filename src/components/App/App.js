@@ -218,7 +218,6 @@ export default class App extends Component {
       deleteAddress: this.handleDeleteAddress,
     };
     const { loading } = this.state;
-    // console.log("here", contextValue);
     return (
       <BrowserRouter>
         <div className="grid-container">

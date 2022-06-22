@@ -11,7 +11,7 @@ export default class LoginForm extends Component {
     onLoginSuccess: () => {},
   };
 
-  state = { error: null, role: "" };
+  state = { error: null, role: "", username: "" };
 
   static contextType = HometoHomeContext;
 
@@ -25,12 +25,14 @@ export default class LoginForm extends Component {
       password: password.value,
     })
       .then((res) => {
-        username.value = "";
+        // username.value = "";
         password.value = "";
-        const role = this.setState({ role: res.role });
+        this.setState({ role: res.role });
+        this.setState({ username: username.value });
+
         <PrivateRoute role={this.state.role} />;
         <AdminOnlyRoute role={this.state.role} />;
-        // console.log("rjobal", this.state.role);
+        // console.log("rjobal", this.state.username);
         this.props.onLoginSuccess();
       })
       .catch((res) => {
