@@ -33,10 +33,11 @@ export default class Prayer extends Component {
     }).format(currentDate);
     const { lists = [], addresses = [] } = this.context;
     const address = addresses.filter(
-      (address) => dateString == address.created_at
+      (address) => dateString == address.created_at && address.prayer != ""
     );
     const pr = address.map((p) => p.team_leader);
-    console.log(pr);
+    // const pray = pr.filter(p) => p.
+    // console.log(pr);
     return (
       <div className="listCatContainer">
         <p className="prayerInst">
