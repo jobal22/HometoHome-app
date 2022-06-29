@@ -4,6 +4,7 @@ import HometoHomeContext from "../../Context/HometoHomeContext";
 import { findList } from "../../address-helpers.js";
 import config from "../../config";
 import PropTypes from "prop-types";
+import TokenService from "../../services/token-service";
 import "./ListsForUsers.css";
 
 export default class ListsForUsers extends Component {
@@ -80,6 +81,11 @@ export default class ListsForUsers extends Component {
       (address) =>
         address.team == addressId && address.gospelpresentation == "NA"
     );
+    const affiliation = address.filter(
+      (f) =>
+        f.affiliation === TokenService.getAffiliation() ||
+        TokenService.getAffiliation() === "NA"
+    );
     return (
       <div className="listsTeams">
         <section>
@@ -102,7 +108,7 @@ export default class ListsForUsers extends Component {
           </div>
           <section className="addrSec" onSubmit={this.handleSubmit}>
             <ol className="addrSecLinkorderList">
-              {address.map((a) => (
+              {affiliation.map((a) => (
                 <li className="addrSecLinkList">
                   <Link
                     className="addrSecLink"
