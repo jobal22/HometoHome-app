@@ -34,7 +34,13 @@ export default class Administration extends Component {
     });
     const sort = uniqueChars.sort();
     const order = sort.reverse();
-    const addressTotal = affiliation.length;
+    const addressNoGo = affiliation.filter(
+      (a) => a.gospelpresentation === "no"
+    );
+    const addressGoGo = affiliation.filter(
+      (a) => a.gospelpresentation === "yes"
+    );
+    const addressTotal = addressNoGo.length + addressGoGo.length;
     return (
       <div className="Administration">
         <div className="adminPage1">
@@ -63,8 +69,8 @@ export default class Administration extends Component {
                     ))}
                   </p>
                   <div className="listCatContainer2">
-                    <p className="lccNum2">Total: </p>
-                    <p className="lccNum2"> {addressTotal}</p>
+                    <p className="lccNum3">Total Addresses Visited: </p>
+                    <p className="lccNum3"> {addressTotal}</p>
                   </div>
 
                   <div className="listCat__buttonCat1">
