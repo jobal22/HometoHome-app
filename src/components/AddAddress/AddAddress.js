@@ -4,8 +4,17 @@ import HometoHomeContext from "../../Context/HometoHomeContext";
 import config from "../../config";
 import "./AddAddress.css";
 import Swal from "sweetalert2";
+import TokenService from "../../services/token-service";
 
 const Required = () => <span className="AddAddress__required">*</span>;
+// Date
+var currentDate = new Date();
+const currentDayOfMonth = currentDate.getDate();
+const dateString = new Intl.DateTimeFormat("en-US", {
+  month: "2-digit",
+  day: "2-digit",
+  year: "numeric",
+}).format(currentDate);
 
 export default class AddAddress extends React.Component {
   static propTypes = {
@@ -72,10 +81,12 @@ export default class AddAddress extends React.Component {
       touched: false,
       value: "N/A",
     },
-    follow_up: {
+    created_at: dateString,
+    prayer: {
       touched: false,
-      value: "N/A",
+      value: "",
     },
+    affiliation: TokenService.getAffiliation(),
   };
 
   handleAddressTeam = (e) => {
@@ -156,10 +167,10 @@ export default class AddAddress extends React.Component {
     this.setState({ team_leader });
   };
 
-  handleAddressFollowUp = (e) => {
-    let { follow_up } = this.state;
-    follow_up.value = e.target.value;
-    this.setState({ follow_up });
+  handleAddressPrayer = (e) => {
+    let { prayer } = this.state;
+    prayer.value = e.target.value;
+    this.setState({ prayer });
   };
 
   handleFormSubmit = (e) => {
@@ -178,7 +189,9 @@ export default class AddAddress extends React.Component {
       newsalvations: this.state.newsalvations.value,
       notes: this.state.notes.value,
       team_leader: this.state.team_leader.value,
-      follow_up: this.state.follow_up.value,
+      prayer: this.state.prayer.value,
+      affiliation: this.state.affiliation,
+      created_at: this.state.created_at,
     };
 
     fetch(`${config.API_ENDPOINT}/api/addresses`, {
@@ -354,12 +367,15 @@ export default class AddAddress extends React.Component {
             />
           </div>
           <div className="formInfo">
-            <label htmlFor="gospel">Was the Gospel presented? </label>{" "}
+            <label htmlFor="gospel">
+              Was the Gospel presented? <Required />{" "}
+            </label>{" "}
             <label>
               <input
                 type="radio"
                 name="gospel"
                 id="yes"
+                required
                 onChange={this.handleAddressGospelPresentation}
               />{" "}
               Yes{" "}
@@ -374,8 +390,8 @@ export default class AddAddress extends React.Component {
           </div>
           <div className="formInfo">
             <label htmlFor="salvation">
-              Were there new professions of faith? <Required />{" "}
-            </label>
+              Were there new professions of faith?
+            </label>{" "}
             <input
               className="numbInfo"
               type="number"
@@ -383,40 +399,33 @@ export default class AddAddress extends React.Component {
               id="salvation"
               defaultValue="0"
               min="0"
-              max="1"
+              max="300"
+              value={salvation}
               onChange={this.handleAddressNewSalvations}
             />
           </div>
           <div className="formInfo">
-            <label htmlFor="follow_up">Needs Follow Up?</label>{" "}
-            <label>
-              <input
-                type="radio"
-                name="follow_up"
-                id="yes"
-                onChange={this.handleAddressFollowUp}
-              />{" "}
-              Yes{" "}
-              <input
-                type="radio"
-                name="follow_up"
-                id="no"
-                onChange={this.handleAddressFollowUp}
-              />{" "}
-              No
-            </label>
+            <label htmlFor="prayer">Prayer Request:</label> {""}
+            <textarea
+              className="prayerInfo"
+              type="text"
+              name="prayer"
+              id="prayer"
+              placeholder="Enter Prayer Request"
+              onChange={this.handleAddressPrayer}
+            />
           </div>
           <div className="formInfo">
             <label htmlFor="notes">Notes </label>
             <textarea
               className="notesInfo"
+              type="text"
               name="notes"
               id="notes"
-              defaultValue="N/A"
+              placeholder="Enter Notes Here"
               onChange={this.handleAddressNotes}
             />
           </div>
-
           <div className="AddressSubmit__buttons">
             <button
               className="AddressSubmit"

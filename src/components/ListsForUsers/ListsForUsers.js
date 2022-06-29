@@ -83,18 +83,23 @@ export default class ListsForUsers extends Component {
     return (
       <div className="listsTeams">
         <section>
-          <h3 className="listTitle">Team {addressId}</h3>
-          <section>
-            <div className="gbButton">
+          <h3 className="listTitle">{addressId}</h3>
+          <div className="listButtons">
+            <div className="AddressSubmit__buttons">
               <button
                 type="button"
-                className="GoBack__button"
+                className="addressButton"
                 onClick={this.props.history.goBack}
               >
                 Go Back
               </button>
             </div>
-          </section>
+            <div className="AddressSubmit__buttons">
+              <Link className="addressButton" to={`/add-address`}>
+                Add Addresses
+              </Link>
+            </div>
+          </div>
           <section className="addrSec" onSubmit={this.handleSubmit}>
             <ol className="addrSecLinkorderList">
               {address.map((a) => (
@@ -111,13 +116,6 @@ export default class ListsForUsers extends Component {
               ))}
             </ol>
           </section>
-          <div className="AddAddress__button">
-            <button type="submit" className="AddAddresses">
-              <Link className="AddAddressesLink" to={`/add-address`}>
-                Add Addresses
-              </Link>
-            </button>
-          </div>
         </section>
       </div>
     );

@@ -132,6 +132,20 @@
   color: white;
 }
 
+.addressButton {
+  background-color: #eeede9;
+  font-family: Open Sans;
+  font-size: 15px;
+  color: black;
+  padding: 5px;
+  border-radius: 7px;
+  border: none;
+  /* font-size: 20px; */
+  margin-left: 20px;
+  margin-right: 10px;
+  text-decoration: none;
+}
+
 @media screen and (max-width: 425px) {
     .listsTeams {
         max-width: 380px;
