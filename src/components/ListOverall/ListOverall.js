@@ -23,7 +23,7 @@ export default class ListOverall extends Component {
     const address = affiliation.filter(
       (address) =>
         list.gpid == address.gospelpresentation &&
-        list.nsid == address.newsalvations
+        (address.newsalvations > 0 ? list.nsid === 1 : list.nsid === 0)
     );
     const addressLength = address.length;
     return (

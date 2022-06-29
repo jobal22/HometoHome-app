@@ -19,7 +19,7 @@ export default class ListByDate extends Component {
     const address = addresses.filter(
       (address) =>
         list.gpid == address.gospelpresentation &&
-        list.nsid == address.newsalvations &&
+        (address.newsalvations > 0 ? list.nsid === 1 : list.nsid === 0) &&
         add.created_at == address.created_at
     );
     const addressLength = address.length;
