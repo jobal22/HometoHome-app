@@ -17,7 +17,7 @@ export default class Prayer extends Component {
   componentDidMount() {
     setTimeout(function () {
       location.reload();
-    }, 30000);
+    }, 60000);
   }
   componentWillUnmount() {
     clearInterval(this.interval);
@@ -53,10 +53,20 @@ export default class Prayer extends Component {
               <ol className="prayerList">
                 {address.map((p) => (
                   <div className="prayerCon">
-                    <p className="prayerName">
+                    {/* <p className="prayerName">
                       <b>{p.team_leader}:</b>
                     </p>{" "}
-                    <p className="prayer"> {p.prayer}</p>
+                    <p className="prayer">
+                      {p.name}: {p.prayer}
+                    </p> */}
+                    <p>
+                      <b>Name:</b> {p.name}
+                    </p>
+                    <p>
+                      <b>Request:</b> {p.prayer}
+                    </p>
+                    {/* <br></br> */}
+                    <div className="prayerBorder"></div>
                   </div>
                 ))}
               </ol>

@@ -1,9 +1,19 @@
-.prayerName {
+/* .prayerName {
   float: left;
   margin-right: 10px;
-}
+} */
 
 .prayerInst {
   text-align: center;
   font-size: 12px;
+}
+
+.prayerList {
+  padding: 0 15px;
+}
+
+.prayerBorder {
+  border-bottom: 1.5px solid #2c466c;
+  margin-bottom: 20px;
+  /* width: 175px; */
 }
