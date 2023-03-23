@@ -47,7 +47,7 @@ export default class AddressSubmission extends Component {
     notes: "NA",
     team_leader: "NA",
     created_at: dateString,
-    prayer: "",
+    // prayer: "",
   };
 
   handleChangeName = (e) => {
@@ -74,9 +74,9 @@ export default class AddressSubmission extends Component {
   handleChangeTeamLeader = (e) => {
     this.setState({ team_leader: e.target.value });
   };
-  handleChangePrayer = (e) => {
-    this.setState({ prayer: e.target.value });
-  };
+  // handleChangePrayer = (e) => {
+  //   this.setState({ prayer: e.target.value });
+  // };
 
   handleSubmit = (e, address) => {
     e.preventDefault();
@@ -89,7 +89,7 @@ export default class AddressSubmission extends Component {
       notes,
       team_leader,
       created_at,
-      prayer,
+      // prayer,
     } = this.state;
     const newAddress = {
       ...address,
@@ -100,7 +100,7 @@ export default class AddressSubmission extends Component {
       notes,
       team_leader,
       created_at,
-      prayer,
+      // prayer,
     };
     fetch(config.API_ENDPOINT + `/api/addresses/${addressId}`, {
       method: "PATCH",
@@ -226,7 +226,7 @@ export default class AddressSubmission extends Component {
                 onChange={this.handleChangeNewSalvations}
               />
             </div>
-            <div className="submissionFormInfo">
+            {/* <div className="submissionFormInfo">
               <label htmlFor="prayer">Prayer Request:</label> {""}
               <textarea
                 className="prayerInfo"
@@ -236,7 +236,7 @@ export default class AddressSubmission extends Component {
                 placeholder="Enter Prayer Request"
                 onChange={this.handleChangePrayer}
               />
-            </div>
+            </div> */}
             <div className="submissionFormInfo">
               <label htmlFor="notes">Notes:</label> {""}
               <textarea

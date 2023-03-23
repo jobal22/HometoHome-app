@@ -82,10 +82,10 @@ export default class AddAddress extends React.Component {
       value: "N/A",
     },
     created_at: dateString,
-    prayer: {
-      touched: false,
-      value: "",
-    },
+    // prayer: {
+    //   touched: false,
+    //   value: "",
+    // },
     affiliation: TokenService.getAffiliation(),
   };
 
@@ -167,11 +167,11 @@ export default class AddAddress extends React.Component {
     this.setState({ team_leader });
   };
 
-  handleAddressPrayer = (e) => {
-    let { prayer } = this.state;
-    prayer.value = e.target.value;
-    this.setState({ prayer });
-  };
+  // handleAddressPrayer = (e) => {
+  //   let { prayer } = this.state;
+  //   prayer.value = e.target.value;
+  //   this.setState({ prayer });
+  // };
 
   handleFormSubmit = (e) => {
     e.preventDefault(e);
@@ -189,7 +189,7 @@ export default class AddAddress extends React.Component {
       newsalvations: this.state.newsalvations.value,
       notes: this.state.notes.value,
       team_leader: this.state.team_leader.value,
-      prayer: this.state.prayer.value,
+      // prayer: this.state.prayer.value,
       affiliation: this.state.affiliation,
       created_at: this.state.created_at,
     };
@@ -404,7 +404,7 @@ export default class AddAddress extends React.Component {
               onChange={this.handleAddressNewSalvations}
             />
           </div>
-          <div className="formInfo">
+          {/* <div className="formInfo">
             <label htmlFor="prayer">Prayer Request:</label> {""}
             <textarea
               className="prayerInfo"
@@ -414,7 +414,7 @@ export default class AddAddress extends React.Component {
               placeholder="Enter Prayer Request"
               onChange={this.handleAddressPrayer}
             />
-          </div>
+          </div> */}
           <div className="formInfo">
             <label htmlFor="notes">Notes </label>
             <textarea
