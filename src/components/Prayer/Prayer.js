@@ -14,14 +14,14 @@ export default class Prayer extends Component {
     this.state = { time: Date.now() };
   }
 
-  componentDidMount() {
-    setTimeout(function () {
-      location.reload();
-    }, 60000);
-  }
-  componentWillUnmount() {
-    clearInterval(this.interval);
-  }
+  // componentDidMount() {
+  //   setTimeout(function () {
+  //     location.reload();
+  //   }, 60000);
+  // }
+  // componentWillUnmount() {
+  //   clearInterval(this.interval);
+  // }
 
   render() {
     var currentDate = new Date();
