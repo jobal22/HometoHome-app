@@ -23,9 +23,9 @@ const Menu = ({ open, ...props }) => {
       <a href="/users" tabIndex={tabIndex}>
         Users
       </a>
-      <a href="/prayer" tabIndex={tabIndex}>
+      {/* <a href="/prayer" tabIndex={tabIndex}>
         Prayer
-      </a>
+      </a> */}
       {/* <a href="/help" tabIndex={tabIndex}>
         Help
       </a> */}
