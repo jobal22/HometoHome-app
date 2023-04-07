@@ -33,6 +33,7 @@ export default class Administration extends Component {
       return new Date(b) - new Date(a);
     });
     const sort = uniqueChars.sort();
+    // console.log("look", addressDate);
     const order = sort.reverse();
     const addressNoGo = affiliation.filter(
       (a) => a.gospelpresentation === "no"
