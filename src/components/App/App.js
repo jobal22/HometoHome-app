@@ -159,7 +159,7 @@ export default class App extends Component {
       <>
         <Route exact path="/" component={LandingPage} />
         {/* <Route exact path="/main" component={HomePage} /> */}
-        <AdminOnlyRoute exact path="/admin" component={Administration} />
+        <Route exact path="/admin" component={Administration} />
         <AdminOnlyRoute
           exact
           path="/adminList/:adminListId"
